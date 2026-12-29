@@ -1,0 +1,1306 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dossiê Sherlock Erreur</title>
+<meta name="claude:search" content="Ficha de personagem de RPG em formato de dossiê de detetive, com abas para ficha, lore, hierarquia dos inimigos e habilidades. Visual de Londres à noite com elementos de tecnologia.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap">
+<style>
+:root{--noite:#0b1017;--painel:#121a24;--linha:#2a3645;--texto:#d8dde3;--fraco:#8592a3;--latao:#c9a45c;--mana:#e0454f;--tec:#5fd0c5}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--noite);color:var(--texto);font:1.05rem/1.7 'Source Serif 4',Georgia,serif}
+h1,h2,h3{font-family:'IM Fell English SC',Georgia,serif;font-weight:400;line-height:1.2}
+.mono,nav button,.rot,header span{font-family:'JetBrains Mono',monospace;font-size:.75rem;letter-spacing:.04em}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button:focus-visible{outline:2px solid var(--tec);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.capa{position:relative;overflow:hidden;background:linear-gradient(#0b1017,#182433);border-bottom:2px solid var(--latao)}
+.capa svg{position:absolute;bottom:0;left:0;width:100%;height:75%}
+.capa .in{position:relative;max-width:960px;margin:auto;padding:40px 20px 110px}
+.capa h1{font-size:clamp(2.4rem,9vw,4.6rem);color:var(--latao);text-shadow:0 3px 18px #000}
+.capa .mono{color:var(--tec)}
+.nevoa{position:absolute;bottom:-30px;left:-20%;width:140%;height:90px;background:radial-gradient(ellipse,#8a9bb055,transparent 70%);animation:nevoa 14s ease-in-out infinite alternate}
+@keyframes nevoa{to{transform:translateX(12%)}}
+nav{position:sticky;top:0;z-index:5;background:#0b1017f2;border-bottom:1px solid var(--linha)}
+nav div{max-width:960px;margin:auto;display:flex;overflow-x:auto;padding:0 12px}
+nav button{padding:14px 16px;white-space:nowrap;color:var(--fraco);border-bottom:3px solid transparent}
+nav button[aria-selected=true]{color:var(--latao);border-color:var(--mana)}
+main{max-width:960px;margin:auto;padding:28px 20px 60px}
+section[hidden]{display:none}
+h2{font-size:2rem;color:var(--latao);margin-bottom:18px}
+</style>
+<div class="capa">
+<svg viewBox="0 0 1200 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<path fill="#070a0f" d="M0 220V160h70v-30h40v30h50v-50l25-20 25 20v50h80v-35h60v35h90v-20q45-60 90 0v20h70v-45h30v45h90v-30h60v30h60V60h8V42l22-38 22 38v18h8v100h50v-40h15l10-25 10 25h15v40h70v-25h90v25h50v60z"/>
+<circle cx="900" cy="82" r="17" fill="#e8d9a8"/><path stroke="#070a0f" stroke-width="2.5" fill="none" d="M900 70v12l9 6"/>
+<g fill="#c9a45c" opacity=".7"><path d="M80 175h6v9h-6zM195 130h6v9h-6zM320 155h6v9h-6zM580 140h6v9h-6zM735 160h6v9h-6zM1010 150h6v9h-6zM1120 165h6v9h-6z"/></g>
+</svg>
+<div class="nevoa"></div>
+<div class="in">
+<p class="mono">ARQUIVO CONFIDENCIAL · LONDRES · NÚCLEO TECNOMÂNTICO</p>
+<h1>Sherlock Erreur</h1>
+<p>Detetive · Tecnomago · Portador dos Olhos de Morgan</p>
+</div>
+</div>
+<nav><div role="tablist">
+<button role="tab" id="t-ficha" data-aba="ficha">01 · FICHA</button>
+<button role="tab" id="t-lore" data-aba="lore">02 · LORE</button>
+<button role="tab" id="t-inimigos" data-aba="inimigos">03 · HIERARQUIA DOS INIMIGOS</button>
+<button role="tab" id="t-habilidades" data-aba="habilidades">04 · HABILIDADES E PASSIVAS</button>
+</div></nav>
+<main>
+<style>
+.grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px}
+.cartao{background:var(--painel);border:1px solid var(--linha);border-top:3px solid var(--latao);padding:20px}
+dl div{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px dashed var(--linha)}
+dt{color:var(--fraco)}dd{text-align:right;font-weight:600}
+.rot{color:var(--tec);display:block;margin-bottom:10px}
+.atr{display:grid;grid-template-columns:44px 1fr 24px;align-items:center;gap:12px;margin:14px 0;font-family:'JetBrains Mono',monospace}
+.barra{display:grid;grid-template-columns:repeat(10,1fr);gap:3px}
+.barra i{height:14px;background:var(--linha)}.barra i.on{background:var(--tec);box-shadow:0 0 8px #5fd0c588}
+</style>
+<section id="ficha" role="tabpanel" aria-labelledby="t-ficha">
+<h2>Identificação do investigador</h2>
+<div class="grade">
+<div class="cartao"><span class="rot">DADOS PESSOAIS</span><dl>
+<div><dt>Nome</dt><dd>Sherlock Erreur</dd></div>
+<div><dt>Raça</dt><dd>Humano</dd></div>
+<div><dt>Idade</dt><dd>27</dd></div>
+<div><dt>Arquétipo</dt><dd>O Criador</dd></div>
+<div><dt>Classe</dt><dd>Tecnomago</dd></div>
+<div><dt>Elemento principal</dt><dd>Tecnologia</dd></div>
+</dl></div>
+<div class="cartao"><span class="rot">ATRIBUTOS</span><div id="atributos"></div></div>
+</div>
+</section>
+<style>
+.conto-area{margin-bottom:36px}
+.conto{border:1px solid var(--linha);border-left:4px solid var(--mana);background:var(--painel);scroll-margin-top:64px}
+.conto summary{cursor:pointer;padding:16px 18px;display:flex;justify-content:space-between;align-items:center;gap:14px;list-style:none;font-family:'IM Fell English SC',serif;font-size:1.35rem;line-height:1.3}
+.conto summary::-webkit-details-marker{display:none}
+.conto summary::after{content:'+';color:var(--latao);font-size:2rem}
+.conto[open] summary::after{content:'−'}
+.conto summary:focus-visible{outline:2px solid var(--tec)}
+.conto small{display:block;font:.72rem 'JetBrains Mono',monospace;color:var(--tec)}
+.conto .cap{padding:18px;margin-bottom:0}
+.conto h4{font:400 1.4rem 'IM Fell English SC',serif;color:var(--latao);margin:30px 0 14px;border-bottom:1px solid var(--linha);padding-bottom:6px}
+.fechar{border:1px solid var(--latao);padding:8px 16px;border-radius:30px}
+.cap{max-width:68ch;margin:0 auto 46px;scroll-margin-top:64px}
+.cap header{border-bottom:1px solid var(--linha);margin-bottom:16px;padding-bottom:8px}
+.cap header span{color:var(--tec)}
+.cap h3{font-size:1.7rem;color:var(--latao)}
+.cap p{margin-bottom:1em}
+.cap p.fala{border-left:2px solid var(--latao);padding-left:14px}
+</style>
+<section id="lore" role="tabpanel" aria-labelledby="t-lore" hidden>
+<h2>Relatório do caso: a vida de Erreur</h2>
+<div class="conto-area">
+<span class="rot">CONTOS DE SHERLOCK</span>
+<details class="conto" id="conto1">
+<summary><span><small>Conto 01</small>O mar que Cassandra nunca conheceu</span></summary>
+<div class="cap">
+<h4>Prólogo</h4>
+<p class="">Aos 26 anos, Sherlock Erreur já havia desenvolvido uma reputação considerável no ramo de investigação. Não era exatamente conhecido por ser agradável. Tinha uma personalidade difícil, uma maneira bastante particular de conversar com as pessoas e uma capacidade quase irritante de perceber detalhes que outros preferiam ignorar. Sherlock não gostava de explicações incompletas, não aceitava conclusões precipitadas e, acima de tudo, tinha uma dificuldade enorme em admitir que não sabia alguma coisa.</p>
+<p class="">Seus Olhos de Morgan contribuíam para isso. A capacidade de observar o fluxo de Mana, identificar alterações e perceber características que passariam despercebidas para qualquer outra pessoa fazia dele um investigador extraordinário. Entretanto, havia algo que seus olhos não conseguiam oferecer: respostas sobre aquilo que as pessoas realmente sentiam.</p>
+<p class="">Foi durante seus primeiros anos como detetive que conheceu Suguru.</p>
+<p class="">O encontro aconteceu por causa de uma investigação relativamente simples. Sherlock estava analisando uma série de desaparecimentos e havia passado boa parte da madrugada examinando documentos em uma pequena sala de arquivos. Suguru trabalhava no mesmo caso, embora tivesse uma abordagem completamente diferente. Era mais sociável, conversava com testemunhas com facilidade e tinha uma paciência que Sherlock considerava desnecessária.</p>
+<p class="">A primeira impressão não foi das melhores.</p>
+<p class="fala">— Você está analisando esse documento há quanto tempo? — perguntou Suguru.</p>
+<p class="fala">— Tempo suficiente.</p>
+<p class="fala">— Isso não é uma resposta.</p>
+<p class="fala">— Então faça uma pergunta melhor.</p>
+<p class="">Suguru ficou alguns segundos olhando para ele antes de soltar uma risada.</p>
+<p class="fala">— Entendi. Você é um daqueles.</p>
+<p class="fala">— Daqueles o quê?</p>
+<p class="fala">— Pessoas que tornam qualquer conversa desnecessariamente difícil.</p>
+<p class="">Sherlock simplesmente voltou a examinar os documentos.</p>
+<p class="">Apesar disso, os dois acabaram trabalhando juntos. Suguru possuía uma qualidade que Sherlock inicialmente subestimou: conseguia compreender as pessoas de uma maneira que não dependia exclusivamente de evidências. Enquanto Sherlock procurava contradições em depoimentos, Suguru percebia hesitações, inseguranças e pequenos comportamentos que revelavam muito mais do que as palavras.</p>
+<p class="">Aos poucos, começaram a funcionar como uma dupla.</p>
+<p class="">Suguru passou a acompanhar Sherlock em investigações cada vez mais complicadas. Conhecia seus hábitos, sabia quando ele estava forçando os próprios limites e conseguia perceber quando os Olhos de Morgan estavam começando a sobrecarregar sua mente. Em contrapartida, Sherlock aprendeu a confiar na capacidade de Suguru de interpretar situações que não podiam ser resolvidas apenas com observação.</p>
+<p class="">A amizade surgiu sem que nenhum dos dois percebesse exatamente quando.</p>
+<p class="">Suguru era, provavelmente, a única pessoa que conseguia entrar no escritório de Sherlock sem receber uma reclamação. Também era o único que podia interrompê-lo durante uma investigação e sair praticamente ileso.</p>
+<p class="fala">— Você precisa dormir.</p>
+<p class="fala">— Preciso terminar isso.</p>
+<p class="fala">— Você disse a mesma coisa ontem.</p>
+<p class="fala">— E terminei?</p>
+<p class="fala">— Não.</p>
+<p class="fala">— Então sua observação é irrelevante.</p>
+<p class="fala">— Sherlock, você está há quase dois dias acordado.</p>
+<p class="fala">— E você está há dois dias me incomodando.</p>
+<p class="">Suguru apenas colocou uma xícara de café sobre a mesa.</p>
+<p class="fala">— Beba. É o máximo que consigo fazer por alguém tão insuportável.</p>
+<p class="">Sherlock não agradeceu.</p>
+<p class="">Mas bebeu.</p>
+<p class="">Durante anos, os dois trabalharam juntos. Viram casos de corrupção, assassinatos, desaparecimentos, manipulações políticas e crimes envolvendo usuários de Mana. Também conheceram pessoas que jamais seriam esquecidas e outras que prefeririam nunca ter conhecido.</p>
+<p class="">Entretanto, havia algo que ambos ainda compartilhavam: a crença de que a justiça, apesar de imperfeita, deveria ser preservada.</p>
+<p class="">Sherlock acreditava na verdade.</p>
+<p class="">Suguru acreditava nas pessoas.</p>
+<p class="">E os dois acreditavam que, se continuassem trabalhando, poderiam impedir que inocentes fossem condenados por aquilo que não fizeram.</p>
+<p class="">Até conhecerem Cassandra Woke.</p>
+<h4>Capítulo I — Cassandra Woke</h4>
+<p class="">A investigação começou com uma sentença de execução.</p>
+<p class="">O caso parecia absurdo. Uma garota sem histórico criminoso, sem ligações conhecidas com organizações perigosas e sem qualquer comportamento que justificasse uma condenação tão severa havia sido considerada uma ameaça.</p>
+<p class="">Seu nome era Cassandra Woke.</p>
+<p class="">Sherlock recebeu o caso aos 26 anos e imediatamente percebeu que havia alguma coisa errada. Os documentos estavam incompletos, os depoimentos eram contraditórios e as autoridades pareciam interessadas em encerrar o assunto o mais rápido possível.</p>
+<p class="">Suguru foi designado para acompanhá-lo.</p>
+<p class="fala">— Uma garota de água? — perguntou Suguru enquanto examinava os registros.</p>
+<p class="fala">— Aparentemente.</p>
+<p class="fala">— E isso é suficiente para condená-la?</p>
+<p class="fala">— Não.</p>
+<p class="fala">— Então por que estamos perdendo tempo com isso?</p>
+<p class="">Sherlock virou uma página.</p>
+<p class="fala">— Porque alguém está tentando garantir que ela morra antes que descubramos o motivo.</p>
+<p class="">Suguru ficou em silêncio.</p>
+<p class="">Os primeiros dias foram dedicados à investigação. Sherlock analisava documentos, reconstruía acontecimentos e procurava qualquer ligação entre Cassandra e os responsáveis por sua condenação. Suguru, por outro lado, começou a visitar pessoas próximas à garota, procurando compreender quem ela realmente era.</p>
+<p class="">Foi assim que acabou conhecendo Cassandra antes mesmo de Sherlock ter uma oportunidade de conversar adequadamente com ela.</p>
+<p class="">A primeira visita aconteceu em uma sala de contenção. Cassandra estava sentada perto da janela, observando a chuva que escorria pelo vidro.</p>
+<p class="fala">— Você é Suguru? — perguntou ela.</p>
+<p class="fala">— Sou. E você é Cassandra.</p>
+<p class="fala">— Pelo visto, todo mundo já sabe meu nome.</p>
+<p class="fala">— É um nome difícil de esquecer.</p>
+<p class="">Ela sorriu discretamente.</p>
+<p class="">Suguru percebeu que Cassandra não parecia uma pessoa particularmente perigosa. Estava assustada, evidentemente, mas não demonstrava o comportamento de alguém que estivesse escondendo uma ameaça terrível.</p>
+<p class="">Começaram a conversar.</p>
+<p class="">Inicialmente, sobre assuntos banais. O tempo, a comida, a cidade e até mesmo coisas que não tinham qualquer relação com sua condenação. Suguru voltou outras vezes, levando pequenos presentes e conversando com ela durante os períodos permitidos.</p>
+<p class="">A garota começou a esperar pelas visitas.</p>
+<p class="">E Suguru começou a gostar dela.</p>
+<p class="">Não foi algo repentino. Não houve uma declaração dramática nem um acontecimento extraordinário que transformasse os dois em pessoas inseparáveis. Foi simplesmente uma aproximação gradual. Suguru descobriu que Cassandra gostava de coisas simples, tinha um humor inesperado e frequentemente fazia perguntas sobre o mundo exterior.</p>
+<p class="">Ela queria conhecer lugares.</p>
+<p class="">Queria viajar.</p>
+<p class="">Queria descobrir o que existia além das paredes daquela instalação.</p>
+<p class="">Certa vez, perguntou:</p>
+<p class="fala">— Você acha que eu conseguiria viver normalmente?</p>
+<p class="">Suguru demorou um pouco para responder.</p>
+<p class="fala">— Por que não conseguiria?</p>
+<p class="fala">— Porque todo mundo parece acreditar que existe alguma coisa errada comigo.</p>
+<p class="fala">— Todo mundo também parece acreditar em muita coisa sem saber absolutamente nada.</p>
+<p class="">Cassandra riu.</p>
+<p class="fala">— Você fala igual ao Sherlock?</p>
+<p class="fala">— Não me compare com aquele homem.</p>
+<p class="fala">— Vocês são amigos?</p>
+<p class="fala">— Infelizmente.</p>
+<p class="">Ela voltou a rir.</p>
+<p class="">Foi a primeira vez que Suguru percebeu que estava começando a se importar de verdade com o destino daquela garota.</p>
+<p class="">Enquanto isso, Sherlock continuava investigando. Os Olhos de Morgan não identificavam nenhuma anomalia em Cassandra. Sua Mana parecia normal, sua magia era compatível com os registros e não havia qualquer sinal de uma habilidade escondida.</p>
+<p class="">Aquilo o incomodava profundamente.</p>
+<p class="">Quanto mais investigava, mais percebia que o caso não era simplesmente uma condenação injusta. Existia uma estrutura inteira trabalhando para impedir que determinadas informações viessem à tona.</p>
+<p class="">E, pela primeira vez em muito tempo, Sherlock não conseguia prever o resultado de uma investigação.</p>
+<p class="">Cassandra também começou a perceber que os dois detetives eram diferentes.</p>
+<p class="">Suguru conversava com ela sobre a vida.</p>
+<p class="">Sherlock conversava com ela sobre os fatos.</p>
+<p class="">Mas, em algum momento, ela começou a fazer perguntas aos dois.</p>
+<p class="fala">— Se vocês descobrirem que eu realmente sou perigosa, o que vão fazer?</p>
+<p class="">Suguru respondeu primeiro:</p>
+<p class="fala">— Vamos descobrir o que está acontecendo antes de tomar qualquer decisão.</p>
+<p class="">Sherlock permaneceu em silêncio.</p>
+<p class="">Cassandra olhou para ele.</p>
+<p class="fala">— E você?</p>
+<p class="fala">— Eu vou descobrir a verdade.</p>
+<p class="fala">— Mesmo que não goste dela?</p>
+<p class="">Sherlock fechou o documento que estava examinando.</p>
+<p class="fala">— Principalmente se não gostar.</p>
+<p class="">Cassandra sorriu.</p>
+<p class="">Naquele momento, os três ainda acreditavam que havia tempo.</p>
+<p class="">E foi justamente essa crença que tornou o que aconteceu depois tão cruel.</p>
+<h4>Capítulo II — A sentença que ninguém deveria executar</h4>
+<p class="">Com o passar das semanas, Suguru começou a perceber que havia algo profundamente errado na maneira como as autoridades tratavam o caso. Não era apenas a falta de informações. Era a ausência de qualquer tentativa de compreender Cassandra como indivíduo.</p>
+<p class="">Para aquelas pessoas, ela não era uma garota.</p>
+<p class="">Era uma possibilidade.</p>
+<p class="">Um risco.</p>
+<p class="">Uma ameaça que precisava ser eliminada antes mesmo de existir.</p>
+<p class="">Suguru começou a questionar os responsáveis pela investigação, exigindo acesso a documentos que haviam sido classificados e solicitando uma revisão da sentença. Sherlock, por sua vez, descobriu referências a uma linhagem antiga, mencionada em registros que haviam sido deliberadamente apagados.</p>
+<p class="">Entretanto, havia um problema: ninguém sabia explicar exatamente o que aconteceria caso Cassandra continuasse viva.</p>
+<p class="">As informações eram fragmentadas, antigas e, em alguns casos, contraditórias.</p>
+<p class="">Foi nesse período que Suguru e Cassandra desenvolveram uma relação mais próxima. Ela começou a falar sobre o futuro, e Suguru, mesmo sem ter certeza de que conseguiria cumprir suas promessas, passou a alimentar suas esperanças.</p>
+<p class="fala">— Quando sair daqui, quero conhecer o mar — disse Cassandra certa tarde.</p>
+<p class="fala">— Você controla água e nunca viu o mar?</p>
+<p class="fala">— Não assim. Quero ver um de verdade.</p>
+<p class="fala">— Então está decidido.</p>
+<p class="fala">— Decidido?</p>
+<p class="fala">— Quando resolvermos essa situação, vamos até lá.</p>
+<p class="">Cassandra sorriu.</p>
+<p class="fala">— Você promete?</p>
+<p class="">Suguru ficou olhando para ela.</p>
+<p class="fala">— Prometo.</p>
+<p class="">Naquele mesmo dia, Sherlock recebeu uma informação que mudaria completamente o rumo da investigação.</p>
+<p class="">Um homem havia sido visto nas proximidades de diferentes locais relacionados ao caso. Não possuía registros claros, não aparecia em documentos oficiais e, curiosamente, parecia conhecer detalhes da investigação que deveriam ser confidenciais.</p>
+<p class="">O nome dele era Jito.</p>
+<p class="">Sherlock tentou descobrir sua identidade, mas encontrou pouquíssimas informações. Suguru também começou a investigar, porém os registros pareciam desaparecer sempre que chegavam perto de alguma conclusão.</p>
+<p class="">O problema deixou de ser apenas Cassandra.</p>
+<p class="">Agora, havia alguém interferindo diretamente na investigação.</p>
+<p class="">Sherlock decidiu visitar Cassandra pessoalmente e utilizar os Olhos de Morgan sem a venda. Queria observar sua Mana em profundidade, identificar possíveis alterações e finalmente compreender a razão de sua condenação.</p>
+<p class="">Foi uma decisão que quase lhe custou a vida.</p>
+<p class="">Ao entrar na sala de contenção, Sherlock examinou a garota. Seus olhos não encontraram nada de extraordinário. A quantidade de Mana era comum, a magia de água estava estável e não havia qualquer anomalia aparente.</p>
+<p class="">Então veio a sobrecarga.</p>
+<p class="">Sherlock passou tempo demais utilizando os olhos. Sua percepção começou a falhar, sua mente ficou incapaz de organizar todas as informações e seus reflexos perderam precisão.</p>
+<p class="">Foi nesse momento que Jito apareceu.</p>
+<p class="">O primeiro ataque atingiu Sherlock pelas costas. O segundo quase o impediu de permanecer de pé. Seu Firewall não respondeu adequadamente, e as manifestações vermelhas que tentou utilizar foram facilmente interrompidas.</p>
+<p class="">Jito conhecia suas limitações.</p>
+<p class="">Conhecia seus movimentos.</p>
+<p class="">E parecia saber muito mais sobre os Olhos de Morgan do que deveria.</p>
+<p class="">Sherlock tentou impedir que ele alcançasse Cassandra, mas já estava em desvantagem.</p>
+<p class="fala">— Você não deveria ter tirado a venda — disse Jito.</p>
+<p class="">Cassandra tentou avisá-lo.</p>
+<p class="fala">— Sherlock...</p>
+<p class="">O detetive não olhou para trás.</p>
+<p class="fala">— Afaste-se!</p>
+<p class="fala">— Você não entende...</p>
+<p class="">Jito avançou.</p>
+<p class="">E, antes que Sherlock pudesse terminar de formar a esfera vermelha, o homem estava diante dele.</p>
+<p class="">O restante aconteceu rápido demais.</p>
+<p class="">Jito matou Cassandra.</p>
+<p class="">Sherlock ficou imóvel por alguns instantes. Sua mente tentou organizar o acontecimento, procurar uma explicação, identificar alguma possibilidade de que aquilo não tivesse realmente acontecido.</p>
+<p class="">Mas Cassandra não respondeu.</p>
+<p class="">O homem voltou sua atenção para o detetive.</p>
+<p class="fala">— Não se preocupe. Não pretendo fazer o mesmo com você.</p>
+<p class="fala">— Por quê...?</p>
+<p class="fala">— Porque não sei o que aconteceria caso você morresse.</p>
+<p class="">Sherlock tentou se levantar.</p>
+<p class="">Jito não permitiu.</p>
+<p class="">A luta que veio depois foi unilateral. O detetive estava exausto, seus olhos sobrecarregados e sua Mana desorganizada. Não conseguiu utilizar suas técnicas adequadamente.</p>
+<p class="">Jito não precisava matá-lo. Bastava garantir que ele não pudesse continuar.</p>
+<p class="">Quando finalmente foi embora, Sherlock permaneceu caído, gravemente ferido, com a consciência desaparecendo aos poucos.</p>
+<p class="">Entretanto, ele ainda não havia terminado.</p>
+<p class="">Em algum momento, percebeu que sua Mana continuava circulando. Com o pouco de concentração que possuía, utilizou o Firewall de uma maneira que jamais havia considerado: em vez de construir uma barreira ao redor do corpo, criou pequenas zonas de contenção internas para limitar a perda de sangue.</p>
+<p class="">Não era regeneração.</p>
+<p class="">Não era cura.</p>
+<p class="">Era apenas uma maneira de impedir que seu estado piorasse enquanto aguardava ajuda.</p>
+<p class="">Sherlock sobreviveria, mas pagaria um preço.</p>
+<p class="">E Suguru?</p>
+<p class="">Suguru chegou tarde.</p>
+<p class="">Encontrou o local destruído, os documentos espalhados e Sherlock sendo atendido. Cassandra não estava mais viva.</p>
+<p class="">Durante alguns segundos, ele não conseguiu compreender o que estava vendo.</p>
+<p class="">Depois, perguntou:</p>
+<p class="fala">— Onde ela está?</p>
+<p class="">Ninguém respondeu imediatamente.</p>
+<p class="fala">— Eu perguntei onde ela está!</p>
+<p class="">Um dos responsáveis pela segurança abaixou a cabeça.</p>
+<p class="">Suguru entendeu.</p>
+<p class="">Não gritou. Não destruiu nada. Não tentou atacar ninguém.</p>
+<p class="">Apenas ficou parado.</p>
+<p class="">Naquela noite, voltou para casa e encontrou uma pequena lembrança que Cassandra havia lhe dado durante uma das visitas. Era algo simples, sem valor material, mas que ela havia escolhido cuidadosamente.</p>
+<p class="">Suguru segurou o objeto durante muito tempo.</p>
+<p class="">E, pela primeira vez desde que havia entrado no ramo de investigação, começou a questionar se realmente existia alguma diferença entre justiça e conveniência.</p>
+<h4>Capítulo III — O nascimento de dois homens diferentes</h4>
+<p class="">Sherlock levou dias para recuperar a consciência completamente.</p>
+<p class="">Quando finalmente conseguiu conversar, a primeira pergunta que fez foi sobre Cassandra.</p>
+<p class="">Suguru estava sentado perto da janela.</p>
+<p class="fala">— Ela morreu.</p>
+<p class="">Sherlock fechou os olhos.</p>
+<p class="fala">— Eu sei.</p>
+<p class="fala">— Não. Você não sabe.</p>
+<p class="">A voz de Suguru estava diferente.</p>
+<p class="fala">— Você estava lá. Viu o que aconteceu. Mas não sabe como é receber a notícia de que alguém com quem você conversava todos os dias simplesmente deixou de existir.</p>
+<p class="">Sherlock permaneceu em silêncio.</p>
+<p class="">Suguru se levantou.</p>
+<p class="fala">— Ela queria conhecer o mar, Sherlock.</p>
+<p class="">O detetive olhou para ele.</p>
+<p class="fala">— Eu sei.</p>
+<p class="fala">— Ela queria sair daquele lugar. Queria viver. Não estava pedindo nada extraordinário.</p>
+<p class="">Suguru respirou fundo.</p>
+<p class="fala">— Eu prometi que a levaria.</p>
+<p class="">Sherlock não encontrou resposta.</p>
+<p class="fala">— E sabe o que mais me incomoda? — continuou Suguru. — Não foi apenas o homem que a matou. Foram todos aqueles que permitiram que isso acontecesse. Todos aqueles que escreveram aquela sentença, esconderam informações e decidiram que a vida dela não tinha importância.</p>
+<p class="fala">— Vamos descobrir quem estava envolvido.</p>
+<p class="fala">— Para quê?</p>
+<p class="fala">— Para responsabilizá-los.</p>
+<p class="">Suguru soltou uma risada sem humor.</p>
+<p class="fala">— E depois?</p>
+<p class="">Sherlock franziu a testa.</p>
+<p class="fala">— Depois, a justiça será feita.</p>
+<p class="fala">— Justiça?</p>
+<p class="">A palavra saiu de sua boca como se tivesse adquirido um significado desagradável.</p>
+<p class="fala">— Sherlock, nós passamos anos fazendo exatamente isso. Investigamos, reunimos provas, entregamos criminosos e acreditamos que o sistema faria o restante. E olha onde estamos.</p>
+<p class="fala">— Isso não significa que devemos abandonar nosso trabalho.</p>
+<p class="fala">— E se nosso trabalho não for suficiente?</p>
+<p class="">Sherlock ficou quieto.</p>
+<p class="">Suguru aproximou-se da porta.</p>
+<p class="fala">— Você ainda acredita que existe uma maneira correta de resolver tudo. Eu também acreditava.</p>
+<p class="fala">— Suguru...</p>
+<p class="fala">— Descanse. Você precisa se recuperar.</p>
+<p class="">Ele saiu.</p>
+<p class="">Aquela conversa foi o primeiro sinal de que os dois estavam começando a seguir caminhos diferentes.</p>
+<p class="">Sherlock passou os dias seguintes tentando compreender o que havia acontecido. Também começou a refletir sobre suas técnicas, principalmente sobre a diferença entre o Vermelho e o Azul.</p>
+<p class="">Até então, tratava os dois como manifestações separadas. O Vermelho representava expansão, imposição e força. O Azul representava contenção, restrição e controle.</p>
+<p class="">Mas talvez fossem duas interpretações de um mesmo princípio.</p>
+<p class="">Durante uma segunda confrontação com Jito, Sherlock conseguiu compreender essa diferença e combinar as duas manifestações, criando o Roxo. A técnica era instável, consumia muita Mana e exigia uma concentração que ele ainda não possuía completamente. Mesmo assim, representava algo importante: pela primeira vez, havia desenvolvido uma aplicação própria de seu poder.</p>
+<p class="">Jito percebeu isso.</p>
+<p class="fala">— Você está evoluindo.</p>
+<p class="fala">— E você continua falando demais.</p>
+<p class="fala">— Ainda acredita que pode me derrotar?</p>
+<p class="">Sherlock ergueu a mão.</p>
+<p class="fala">— Acredito que posso descobrir como.</p>
+<p class="">Jito sorriu.</p>
+<p class="fala">— Então continue tentando.</p>
+<p class="">Mas, antes que Sherlock pudesse obter as respostas que procurava, Jito desapareceu novamente.</p>
+<p class="">E Suguru também começou a desaparecer.</p>
+<p class="">Não fisicamente. Ele continuava trabalhando, comparecendo às reuniões e respondendo aos contatos profissionais. Entretanto, havia deixado de agir como antes.</p>
+<p class="">Começou a investigar pessoas que não estavam diretamente relacionadas aos casos. Passou a procurar indivíduos que haviam escapado da justiça, autoridades envolvidas em corrupção e usuários de Mana que representavam ameaças à sociedade.</p>
+<p class="">Inicialmente, Sherlock não percebeu a dimensão da mudança.</p>
+<p class="">Até encontrar um relatório que Suguru havia escondido.</p>
+<p class="">Era uma lista.</p>
+<p class="">Nomes, endereços, ligações e informações sobre pessoas que deveriam ser investigadas. Algumas eram criminosas conhecidas. Outras eram figuras públicas que jamais haviam sido formalmente acusadas.</p>
+<p class="">Sherlock reconheceu um dos nomes.</p>
+<p class="fala">— Suguru.</p>
+<p class="fala">— O que foi?</p>
+<p class="fala">— Por que está investigando essas pessoas?</p>
+<p class="fala">— Porque alguém precisa fazer isso.</p>
+<p class="fala">— Não é assim que trabalhamos.</p>
+<p class="">Suguru olhou para ele.</p>
+<p class="fala">— Talvez seja exatamente por isso que não conseguimos fazer nada.</p>
+<p class="">Sherlock colocou o relatório sobre a mesa.</p>
+<p class="fala">— Você está ultrapassando os limites da investigação.</p>
+<p class="fala">— E você continua preocupado com limites?</p>
+<p class="fala">— São eles que impedem que nos tornemos aquilo que combatemos.</p>
+<p class="">Suguru ficou alguns segundos em silêncio.</p>
+<p class="fala">— Cassandra também tinha limites. Não adiantou muito.</p>
+<p class="">A frase encerrou a conversa.</p>
+<p class="">Naquele momento, Sherlock compreendeu que havia perdido mais do que uma amiga.</p>
+<p class="">Estava prestes a perder seu único amigo.</p>
+<h4>Capítulo IV — A justiça pelas próprias mãos</h4>
+<p class="">Os meses seguintes foram marcados por uma transformação silenciosa.</p>
+<p class="">Suguru começou a agir sozinho.</p>
+<p class="">No início, suas ações eram discretas. Reunia provas, investigava pessoas e interferia em situações nas quais acreditava que o sistema havia falhado. Entretanto, com o passar do tempo, deixou de acreditar que precisava apresentar provas para alguém.</p>
+<p class="">Para Suguru, a justiça havia se tornado uma responsabilidade individual.</p>
+<p class="">Se alguém representasse uma ameaça e as autoridades não fizessem nada, ele resolveria.</p>
+<p class="">Se uma pessoa culpada escapasse por influência política, ele encontraria uma maneira de alcançá-la.</p>
+<p class="">Se alguém tivesse poder suficiente para impedir qualquer punição, Suguru não pediria permissão.</p>
+<p class="">A memória de Cassandra havia se transformado em sua justificativa.</p>
+<p class="">Ele não queria que outra pessoa passasse pelo que ela passou.</p>
+<p class="">Mas havia uma contradição que começava a se tornar evidente: quanto mais Suguru tentava impedir injustiças, mais se aproximava de um homem que decidia sozinho quem merecia continuar livre.</p>
+<p class="">Sherlock percebeu isso quando encontrou Suguru em um prédio abandonado.</p>
+<p class="">Havia documentos espalhados por uma mesa e uma série de registros relacionados a um grupo que havia escapado de diversas acusações.</p>
+<p class="fala">— Você está trabalhando nesse caso há quanto tempo? — perguntou Sherlock.</p>
+<p class="">Suguru não demonstrou surpresa.</p>
+<p class="fala">— Algumas semanas.</p>
+<p class="fala">— Não existe autorização para isso.</p>
+<p class="fala">— Eu sei.</p>
+<p class="fala">— Então por que está fazendo?</p>
+<p class="">Suguru fechou uma pasta.</p>
+<p class="fala">— Porque essas pessoas continuam fazendo o que querem.</p>
+<p class="fala">— Existem procedimentos.</p>
+<p class="fala">— E existem pessoas que morrem enquanto esperamos por eles.</p>
+<p class="">Sherlock aproximou-se.</p>
+<p class="fala">— Você não pode decidir sozinho o destino de alguém.</p>
+<p class="">Suguru finalmente olhou para ele.</p>
+<p class="fala">— E quem pode?</p>
+<p class="fala">— Não é essa a questão.</p>
+<p class="fala">— É exatamente essa a questão, Sherlock!</p>
+<p class="">Sua voz ecoou pelo prédio.</p>
+<p class="fala">— Durante anos, eu acreditei que a justiça era uma instituição capaz de proteger as pessoas. Acreditei que bastava investigar, reunir provas e encontrar os culpados. Mas Cassandra morreu. E todos aqueles que deveriam protegê-la continuaram vivendo normalmente.</p>
+<p class="">Suguru deu um passo à frente.</p>
+<p class="fala">— Sabe o que aprendi com isso? A justiça não é uma entidade que aparece quando precisamos dela. É uma ferramenta. E, quando aqueles que deveriam utilizá-la falham, alguém precisa tomar o lugar deles.</p>
+<p class="fala">— Você está confundindo responsabilidade com autoridade.</p>
+<p class="fala">— E você está confundindo paciência com virtude.</p>
+<p class="">Os dois ficaram em silêncio.</p>
+<p class="">Sherlock percebeu que não conseguiria convencer Suguru naquela noite.</p>
+<p class="">Não porque seu amigo estivesse necessariamente errado em todas as suas observações, mas porque já não estava disposto a considerar qualquer alternativa.</p>
+<p class="">A morte de Cassandra havia criado uma ferida que nenhuma investigação conseguiria resolver.</p>
+<p class="">E Suguru havia escolhido transformá-la em propósito.</p>
+<p class="">Antes de ir embora, Sherlock fez uma última pergunta:</p>
+<p class="fala">— Você ainda se lembra dela?</p>
+<p class="">Suguru demorou a responder.</p>
+<p class="fala">— Todos os dias.</p>
+<p class="fala">— Então não transforme aquilo que ela queria viver na razão pela qual você vai destruir sua própria vida.</p>
+<p class="">Suguru desviou o olhar.</p>
+<p class="fala">— Tarde demais.</p>
+<p class="">A partir daquele momento, os dois deixaram de trabalhar juntos.</p>
+<p class="">Não se tornaram inimigos imediatamente. Ainda havia respeito, lembranças e uma amizade que nenhum dos dois conseguia simplesmente apagar.</p>
+<p class="">Mas Sherlock sabia que, se continuassem naquele caminho, um dia teriam de ficar em lados opostos.</p>
+<p class="">E Suguru também sabia.</p>
+<h4>Capítulo V — O filho de Jito</h4>
+<p class="">Enquanto Sherlock tentava compreender o que havia acontecido com Suguru, Jito continuava sendo uma presença difícil de ignorar.</p>
+<p class="">As investigações posteriores revelaram algo que Sherlock não esperava: Jito possuía um filho.</p>
+<p class="">Seu nome era Ren.</p>
+<p class="">Tinha 15 anos.</p>
+<p class="">O garoto havia crescido longe de uma vida convencional. Seu pai era alguém conhecido por motivos que Ren não compreendia completamente. Sabia que Jito era poderoso, que possuía inimigos e que havia participado de acontecimentos dos quais ninguém gostava de falar.</p>
+<p class="">Entretanto, Ren não conhecia toda a história de Cassandra.</p>
+<p class="">Jito não era um pai particularmente presente. Aparecia de tempos em tempos, oferecia orientações, corrigia o treinamento do garoto e desaparecia novamente. Não era exatamente cruel com ele, mas também não sabia demonstrar afeto de maneira convencional.</p>
+<p class="">Ren havia aprendido a não esperar muito.</p>
+<p class="">Era inteligente, observador e possuía uma personalidade bastante difícil. Tinha o hábito de questionar ordens, detestava ser tratado como criança e frequentemente tentava demonstrar que era capaz de realizar coisas que ainda estavam além de suas habilidades.</p>
+<p class="">Sua relação com Jito era complicada.</p>
+<p class="">O garoto admirava algumas capacidades do pai, mas não concordava com sua maneira de enxergar o mundo.</p>
+<p class="">Certo dia, Jito levou Ren até uma construção onde Sherlock estava investigando alguns documentos.</p>
+<p class="fala">— Quero que conheça alguém.</p>
+<p class="">Ren observou o detetive.</p>
+<p class="fala">— Esse é o famoso Sherlock Erreur?</p>
+<p class="">Sherlock ergueu os olhos.</p>
+<p class="fala">— Depende. Quem está perguntando?</p>
+<p class="fala">— Ren.</p>
+<p class="fala">— Certo, Ren. E o que você quer?</p>
+<p class="fala">— Meu pai disse que você é um detetive.</p>
+<p class="fala">— Infelizmente.</p>
+<p class="fala">— Também disse que você é difícil de matar.</p>
+<p class="">Sherlock olhou para Jito.</p>
+<p class="fala">— Você anda falando demais sobre mim.</p>
+<p class="">Jito sorriu.</p>
+<p class="fala">— Ele precisa conhecer algumas pessoas interessantes.</p>
+<p class="">Ren cruzou os braços.</p>
+<p class="fala">— Achei que você fosse mais velho.</p>
+<p class="fala">— E eu achei que você fosse mais educado.</p>
+<p class="fala">— Então estamos decepcionados.</p>
+<p class="">Sherlock olhou para o garoto por alguns segundos.</p>
+<p class="">Depois, voltou a organizar seus documentos.</p>
+<p class="fala">— Pelo menos parece inteligente.</p>
+<p class="">Jito explicou que Ren precisava de alguém que pudesse ensiná-lo a compreender melhor o mundo. Não apenas técnicas de combate, mas investigação, observação e controle de Mana.</p>
+<p class="">Sherlock recusou imediatamente.</p>
+<p class="fala">— Não sou professor.</p>
+<p class="fala">— Não pedi que fosse.</p>
+<p class="fala">— Então por que trouxe o garoto até aqui?</p>
+<p class="fala">— Porque acredito que vocês podem aprender alguma coisa um com o outro.</p>
+<p class="">Sherlock soltou um suspiro.</p>
+<p class="fala">— Leve-o embora.</p>
+<p class="">Ren olhou para o pai.</p>
+<p class="fala">— Eu disse que ele não iria aceitar.</p>
+<p class="">Jito permaneceu tranquilo.</p>
+<p class="fala">— Vamos ver.</p>
+<p class="">Antes de sair, deixou uma informação importante: Ren não conhecia tudo sobre o passado de seu pai. Havia coisas que deveriam ser descobertas por ele mesmo.</p>
+<p class="">Sherlock não gostou daquela frase.</p>
+<p class="">Principalmente porque reconheceu nela a mesma maneira de agir que Jito havia utilizado durante o caso Cassandra: oferecer apenas informações suficientes para conduzir alguém a uma conclusão.</p>
+<p class="">Nos dias seguintes, Ren começou a aparecer novamente.</p>
+<p class="">Primeiro, por curiosidade.</p>
+<p class="">Depois, porque descobriu que Sherlock possuía uma quantidade absurda de livros, registros e documentos.</p>
+<p class="">E, finalmente, porque percebeu que o detetive era muito diferente do pai.</p>
+<p class="">Jito ensinava pela imposição.</p>
+<p class="">Sherlock ensinava pelo questionamento.</p>
+<p class="">Jito queria que Ren fosse capaz de vencer.</p>
+<p class="">Sherlock queria que ele compreendesse por que estava lutando.</p>
+<p class="">Certa tarde, o garoto encontrou Sherlock analisando uma pequena estrutura de Mana.</p>
+<p class="fala">— O que está fazendo?</p>
+<p class="fala">— Pensando.</p>
+<p class="fala">— Você faz isso o dia inteiro?</p>
+<p class="fala">— E você faz perguntas o dia inteiro?</p>
+<p class="">Ren aproximou-se.</p>
+<p class="fala">— Meu pai disse que você possui uma técnica chamada Firewall.</p>
+<p class="">Sherlock não respondeu imediatamente.</p>
+<p class="fala">— Ele disse isso?</p>
+<p class="fala">— Disse que você é capaz de controlar o que pode atravessar determinadas regiões.</p>
+<p class="fala">— Seu pai fala bastante.</p>
+<p class="fala">— Ele também disse que você quase morreu por causa dele.</p>
+<p class="">Sherlock finalmente olhou para o garoto.</p>
+<p class="fala">— Seu pai tem uma memória excelente para acontecimentos que considera interessantes.</p>
+<p class="">Ren percebeu que havia algo naquela resposta.</p>
+<p class="fala">— Você odeia meu pai?</p>
+<p class="fala">— Não.</p>
+<p class="fala">— Por quê?</p>
+<p class="">Sherlock voltou aos documentos.</p>
+<p class="fala">— Porque odiar alguém exige mais energia do que estou disposto a gastar.</p>
+<p class="">Ren ficou em silêncio por alguns segundos.</p>
+<p class="fala">— Posso aprender com você?</p>
+<p class="fala">— Não.</p>
+<p class="fala">— Por quê?</p>
+<p class="fala">— Porque você tem 15 anos, é filho de Jito e provavelmente acredita que consegue resolver qualquer problema com força suficiente.</p>
+<p class="">Ren franziu a testa.</p>
+<p class="fala">— E você acha que consegue me ensinar alguma coisa?</p>
+<p class="">Sherlock fechou o livro.</p>
+<p class="fala">— Já comecei.</p>
+<p class="">O garoto demorou um pouco para compreender.</p>
+<p class="">Então sorriu.</p>
+<p class="">Naquela tarde, Sherlock aceitou treiná-lo.</p>
+<p class="">Não oficialmente. Não havia contrato, cerimônia ou qualquer compromisso formal. Ren simplesmente começou a acompanhá-lo nas investigações, ajudando a organizar documentos, observando os treinamentos e aprendendo a controlar sua própria Mana.</p>
+<p class="">Sherlock estabeleceu uma regra:</p>
+<p class="fala">— Você não vai participar de uma investigação perigosa enquanto não souber diferenciar coragem de imprudência.</p>
+<p class="fala">— E quando vou saber?</p>
+<p class="fala">— Quando parar de perguntar.</p>
+<p class="">Ren odiou aquela regra.</p>
+<p class="">E Sherlock, secretamente, achou aquilo bastante divertido.</p>
+<h4>Capítulo VI — Um professor e um garoto problemático</h4>
+<p class="">A relação entre Sherlock e Ren não começou de maneira particularmente tranquila.</p>
+<p class="">O garoto era inteligente, mas possuía uma necessidade quase constante de provar seu próprio valor. Quando Sherlock apresentava um problema, Ren tentava resolvê-lo imediatamente. Quando recebia uma instrução, procurava uma maneira de executá-la de forma diferente. E, quando cometia um erro, tinha uma dificuldade enorme em admitir.</p>
+<p class="">Sherlock percebeu rapidamente que não poderia ensiná-lo da mesma maneira que Jito.</p>
+<p class="">O primeiro exercício foi bastante simples: descobrir quem havia entrado em uma sala.</p>
+<p class="">Ren examinou o ambiente, observou a mesa, os objetos e as marcas no chão. Depois de alguns minutos, apresentou sua conclusão.</p>
+<p class="fala">— Duas pessoas.</p>
+<p class="fala">— Errado.</p>
+<p class="fala">— Como assim?</p>
+<p class="fala">— Uma pessoa.</p>
+<p class="fala">— Mas existem duas marcas diferentes.</p>
+<p class="fala">— E você concluiu que pertenciam a duas pessoas sem verificar a profundidade, a direção e a distribuição do peso.</p>
+<p class="">Ren olhou novamente para o chão.</p>
+<p class="fala">— Então como eu deveria saber?</p>
+<p class="fala">— Você deveria ter observado antes de concluir.</p>
+<p class="fala">— Isso é ridículo.</p>
+<p class="fala">— A realidade costuma ser inconveniente.</p>
+<p class="">Sherlock continuou explicando que observar não significava simplesmente enxergar. Era necessário compreender o que estava sendo observado, identificar relações entre os acontecimentos e reconhecer quando uma informação não era suficiente para sustentar uma conclusão.</p>
+<p class="">Ren começou a entender que os Olhos de Morgan não eram a única maneira de investigar.</p>
+<p class="">Na verdade, Sherlock fazia questão de não utilizá-los durante os exercícios básicos.</p>
+<p class="fala">— Você tem que aprender a pensar sem depender de Mana.</p>
+<p class="fala">— Mas meu pai sempre diz que o poder é o que determina quem sobrevive.</p>
+<p class="fala">— Seu pai está parcialmente certo.</p>
+<p class="">Ren ergueu uma sobrancelha.</p>
+<p class="fala">— Parcialmente?</p>
+<p class="fala">— Poder ajuda a sobreviver. Pensar impede que você precise utilizá-lo o tempo inteiro.</p>
+<p class="">O treinamento começou a se tornar uma rotina.</p>
+<p class="">Pela manhã, Ren estudava controle de Mana e fundamentos de investigação. Durante a tarde, acompanhava Sherlock em atividades mais simples. À noite, frequentemente ficava no escritório lendo livros que o detetive deixava propositalmente sobre a mesa.</p>
+<p class="">Os dois desenvolveram uma dinâmica curiosa.</p>
+<p class="">Sherlock era exigente, sarcástico e extremamente difícil de impressionar. Ren era teimoso, respondia a praticamente tudo e tinha o péssimo hábito de questionar a autoridade do próprio professor.</p>
+<p class="fala">— Você precisa melhorar sua concentração.</p>
+<p class="fala">— Eu estava concentrado.</p>
+<p class="fala">— Então sua concentração é terrível.</p>
+<p class="fala">— Você sempre fala assim?</p>
+<p class="fala">— Apenas quando alguém merece.</p>
+<p class="">Apesar das provocações, Sherlock começou a se preocupar com o garoto.</p>
+<p class="">Ren tinha uma tendência a esconder seus ferimentos, exagerar suas capacidades e tentar enfrentar adversários que estavam muito acima de seu nível. Sherlock reconhecia aquele comportamento.</p>
+<p class="">Já havia visto algo semelhante em si mesmo.</p>
+<p class="">Certa noite, depois de um treinamento particularmente difícil, Ren perguntou:</p>
+<p class="fala">— Por que você está fazendo isso?</p>
+<p class="fala">— Fazendo o quê?</p>
+<p class="fala">— Me ensinando.</p>
+<p class="">Sherlock continuou organizando os materiais.</p>
+<p class="fala">— Porque você precisa aprender.</p>
+<p class="fala">— Não foi isso que perguntei.</p>
+<p class="">O detetive ficou em silêncio.</p>
+<p class="">Ren insistiu:</p>
+<p class="fala">— Meu pai poderia me ensinar muito mais sobre combate.</p>
+<p class="fala">— Então peça a ele.</p>
+<p class="fala">— Não quero aprender com ele.</p>
+<p class="">Sherlock finalmente olhou para o garoto.</p>
+<p class="fala">— Por quê?</p>
+<p class="">Ren demorou alguns segundos.</p>
+<p class="fala">— Porque não quero ser igual a ele.</p>
+<p class="">A resposta chamou a atenção de Sherlock.</p>
+<p class="fala">— Você sabe o que seu pai fez?</p>
+<p class="fala">— Não tudo.</p>
+<p class="fala">— Então não deveria tomar uma decisão sobre alguém sem conhecer os fatos.</p>
+<p class="">Ren desviou os olhos.</p>
+<p class="fala">— Você está defendendo ele?</p>
+<p class="fala">— Estou dizendo que ignorância não é uma boa maneira de construir uma opinião.</p>
+<p class="">Sherlock voltou ao trabalho.</p>
+<p class="">Entretanto, naquela noite, começou a considerar uma possibilidade que havia evitado desde o primeiro encontro.</p>
+<p class="">Talvez Ren não tivesse sido levado até ele apenas para aprender a lutar.</p>
+<p class="">Talvez Jito estivesse tentando colocar o próprio filho diante de alguém que pudesse ensiná-lo a enxergar o mundo de maneira diferente.</p>
+<p class="">E Sherlock não sabia se gostava disso.</p>
+<h4>Capítulo VII — O passado de Jito</h4>
+<p class="">A verdade sobre Cassandra continuava incompleta.</p>
+<p class="">Sherlock havia descoberto que Jito não era um assassino comum. Sua decisão de matar Cassandra estava relacionada a uma linhagem antiga, cujo desenvolvimento poderia resultar no nascimento de uma criatura capaz de destruir Londres.</p>
+<p class="">Entretanto, ainda existiam perguntas sem resposta.</p>
+<p class="">Por que Jito sabia tanto sobre os Olhos de Morgan?</p>
+<p class="">Por que tinha tanto interesse em Sherlock?</p>
+<p class="">E, principalmente, por que havia deixado Ren sob a responsabilidade de alguém que quase havia matado?</p>
+<p class="">A resposta começou a aparecer durante uma investigação relacionada a registros antigos da linhagem Woke.</p>
+<p class="">Sherlock encontrou documentos que mencionavam uma organização responsável por acompanhar pessoas com características hereditárias consideradas perigosas. A organização não se limitava a observar. Interferia nas famílias, manipulava registros e, quando julgava necessário, autorizava execuções preventivas.</p>
+<p class="">Cassandra não havia sido a primeira.</p>
+<p class="">E provavelmente não seria a última.</p>
+<p class="">O mais perturbador era que Jito havia participado de algumas dessas operações.</p>
+<p class="">Sherlock começou a suspeitar que o homem não estava simplesmente tentando impedir uma catástrofe. Havia passado boa parte da vida envolvido em decisões que exigiam escolher quem deveria viver e quem deveria morrer.</p>
+<p class="">Quando finalmente encontrou Jito novamente, levou consigo os documentos.</p>
+<p class="fala">— Você sabia sobre a organização.</p>
+<p class="">Jito observou os papéis.</p>
+<p class="fala">— Naturalmente.</p>
+<p class="fala">— Cassandra não foi a primeira pessoa que vocês condenaram.</p>
+<p class="fala">— Não.</p>
+<p class="fala">— Quantas outras?</p>
+<p class="fala">— O suficiente.</p>
+<p class="">Sherlock apertou os dedos.</p>
+<p class="fala">— E você simplesmente aceitava?</p>
+<p class="">Jito permaneceu calmo.</p>
+<p class="fala">— Algumas decisões não oferecem alternativas agradáveis.</p>
+<p class="fala">— Essa é a desculpa que todos utilizam quando não querem assumir a responsabilidade pelo que fizeram.</p>
+<p class="">Jito sorriu discretamente.</p>
+<p class="fala">— Você está ficando parecido com seu amigo.</p>
+<p class="">Sherlock imediatamente percebeu a referência.</p>
+<p class="fala">— Suguru?</p>
+<p class="fala">— Ele também começou acreditando que poderia corrigir o mundo através de investigações.</p>
+<p class="fala">— O que sabe sobre ele?</p>
+<p class="fala">— Mais do que você imagina.</p>
+<p class="">Sherlock deu um passo à frente.</p>
+<p class="fala">— Não envolva Suguru nisso.</p>
+<p class="fala">— Já está envolvido.</p>
+<p class="">Jito revelou que havia acompanhado a trajetória de Suguru desde a morte de Cassandra. Sabia de suas investigações clandestinas, conhecia suas atividades e tinha consciência de que o antigo parceiro de Sherlock estava desenvolvendo uma interpretação cada vez mais radical da justiça.</p>
+<p class="">Mas havia algo ainda mais importante.</p>
+<p class="">Jito conhecia a relação entre Suguru e Cassandra.</p>
+<p class="fala">— Seu amigo gostava bastante dela.</p>
+<p class="">Sherlock não respondeu.</p>
+<p class="fala">— Talvez mais do que deveria.</p>
+<p class="fala">— O que você quer?</p>
+<p class="fala">— Nada. Apenas estou curioso para saber o que acontecerá quando ele descobrir que a morte de Cassandra não foi uma decisão isolada.</p>
+<p class="">Jito explicou que a execução fazia parte de um sistema muito maior. Cassandra havia sido considerada uma ameaça por causa de sua linhagem, mas também existiam interesses políticos e disputas internas envolvendo o destino daquela família.</p>
+<p class="">A verdade era mais complicada do que uma simples ameaça demoníaca.</p>
+<p class="">Jito acreditava que havia tomado a decisão necessária.</p>
+<p class="">Mas isso não significava que todas as pessoas envolvidas estivessem agindo pelos mesmos motivos.</p>
+<p class="">Sherlock percebeu que a morte de Cassandra poderia ter sido evitada de diversas maneiras antes de chegar àquele ponto.</p>
+<p class="">Talvez existissem alternativas.</p>
+<p class="">Talvez fosse possível estudar sua condição.</p>
+<p class="">Talvez ela pudesse receber ajuda.</p>
+<p class="">Mas ninguém havia tentado.</p>
+<p class="">E essa era a parte que mais incomodava.</p>
+<p class="">Quando voltou para casa, encontrou Ren lendo um dos documentos que havia deixado sobre a mesa.</p>
+<p class="fala">— Você conheceu Cassandra? — perguntou o garoto.</p>
+<p class="">Sherlock parou.</p>
+<p class="fala">— Por quê?</p>
+<p class="fala">— O nome dela aparece em vários relatórios. Meu pai também parece conhecer a história.</p>
+<p class="">O detetive sentou-se.</p>
+<p class="fala">— Conheci.</p>
+<p class="fala">— Ela era uma pessoa ruim?</p>
+<p class="">Sherlock demorou para responder.</p>
+<p class="fala">— Não.</p>
+<p class="fala">— Então por que meu pai a matou?</p>
+<p class="">Sherlock olhou para Ren.</p>
+<p class="">A pergunta parecia simples, mas carregava um peso enorme.</p>
+<p class="fala">— Porque acreditava que ela se tornaria uma ameaça.</p>
+<p class="fala">— E ela se tornou?</p>
+<p class="fala">— Não tivemos a oportunidade de descobrir.</p>
+<p class="">Ren abaixou os olhos.</p>
+<p class="fala">— Meu pai sempre diz que algumas pessoas precisam ser eliminadas antes que se tornem perigosas.</p>
+<p class="">Sherlock permaneceu quieto por alguns instantes.</p>
+<p class="fala">— Então seu pai deveria aprender que uma possibilidade não é a mesma coisa que um crime.</p>
+<p class="">Ren voltou a olhar para o documento.</p>
+<p class="">Naquela noite, começou a questionar algumas das coisas que havia aprendido durante a infância.</p>
+<p class="">E Sherlock percebeu que estava diante de um problema muito maior do que imaginava.</p>
+<p class="">O garoto era filho do homem que havia matado Cassandra.</p>
+<p class="">Mas não era Jito.</p>
+<h4>Capítulo VIII — O reencontro com Suguru</h4>
+<p class="">O reencontro aconteceu quase um ano depois da morte de Cassandra.</p>
+<p class="">Sherlock estava investigando uma série de acontecimentos relacionados a usuários de Mana que haviam desaparecido depois de serem acusados de crimes graves. As evidências apontavam para uma organização clandestina, mas havia uma assinatura que ele reconhecia muito bem.</p>
+<p class="">Suguru.</p>
+<p class="">Sherlock encontrou o antigo amigo em uma construção afastada da cidade.</p>
+<p class="">Ele estava diferente.</p>
+<p class="">Não fisicamente, mas na maneira de se comportar. Sua postura era mais séria, seus movimentos mais calculados e sua expressão havia perdido parte da leveza que costumava apresentar durante os primeiros anos de investigação.</p>
+<p class="">Ainda assim, quando viu Sherlock, sorriu.</p>
+<p class="fala">— Faz tempo.</p>
+<p class="fala">— Você está difícil de encontrar.</p>
+<p class="fala">— Talvez eu não queira ser encontrado.</p>
+<p class="fala">— Então deveria ter escolhido um esconderijo melhor.</p>
+<p class="">Suguru riu discretamente.</p>
+<p class="">Por alguns instantes, os dois pareceram voltar ao passado.</p>
+<p class="">Mas a sensação desapareceu rapidamente.</p>
+<p class="fala">— Soube que está treinando o filho de Jito — comentou Suguru.</p>
+<p class="">Sherlock estreitou os olhos.</p>
+<p class="fala">— Como descobriu?</p>
+<p class="fala">— Você não é exatamente discreto.</p>
+<p class="fala">— O que quer, Suguru?</p>
+<p class="">O antigo amigo ficou em silêncio.</p>
+<p class="">Depois, colocou alguns documentos sobre a mesa.</p>
+<p class="fala">— Quero que veja isso.</p>
+<p class="">Sherlock examinou os registros. Eram informações sobre pessoas envolvidas no processo de condenação de Cassandra. Algumas haviam participado diretamente da sentença. Outras haviam escondido informações importantes. Havia até mesmo registros de indivíduos que receberam benefícios políticos depois da execução.</p>
+<p class="fala">— Você está investigando todos eles?</p>
+<p class="fala">— Estou resolvendo o que deveria ter sido resolvido há muito tempo.</p>
+<p class="">Sherlock fechou a pasta.</p>
+<p class="fala">— O que você fez?</p>
+<p class="">Suguru não respondeu imediatamente.</p>
+<p class="fala">— Você ainda pensa que existe uma diferença muito grande entre aquilo que é permitido e aquilo que é necessário.</p>
+<p class="fala">— Existe.</p>
+<p class="fala">— Então me explique por que essas pessoas continuam livres.</p>
+<p class="fala">— Porque precisamos de provas.</p>
+<p class="">Suguru olhou diretamente para ele.</p>
+<p class="fala">— Nós tínhamos provas contra Cassandra?</p>
+<p class="">A pergunta atingiu Sherlock de maneira inesperada.</p>
+<p class="fala">— Não.</p>
+<p class="fala">— Tínhamos testemunhas?</p>
+<p class="fala">— Algumas.</p>
+<p class="fala">— Tínhamos uma explicação?</p>
+<p class="">Sherlock permaneceu em silêncio.</p>
+<p class="fala">— E, mesmo assim, ela foi condenada. Então me diga: por que eu deveria respeitar um sistema que não respeitou a vida dela?</p>
+<p class="">Sherlock se levantou.</p>
+<p class="fala">— Porque, se você começar a decidir sozinho quem merece ser punido, não haverá diferença entre você e aqueles que condenaram Cassandra.</p>
+<p class="">Suguru também se levantou.</p>
+<p class="fala">— Existe uma diferença.</p>
+<p class="fala">— Qual?</p>
+<p class="fala">— Eu sei por que estou fazendo isso.</p>
+<p class="">Sherlock olhou para o antigo amigo.</p>
+<p class="fala">— Todo criminoso acredita ter uma razão.</p>
+<p class="">Suguru perdeu o sorriso.</p>
+<p class="fala">— Não me compare com eles.</p>
+<p class="fala">— Então pare de agir como eles.</p>
+<p class="">Os dois ficaram frente a frente.</p>
+<p class="">Suguru parecia estar esperando aquela discussão havia muito tempo.</p>
+<p class="fala">— Você sabe qual foi a última coisa que Cassandra me pediu?</p>
+<p class="">Sherlock não respondeu.</p>
+<p class="fala">— Ela queria conhecer o mar. Queria sair daquela sala e descobrir o mundo. Eu prometi que a levaria.</p>
+<p class="">Sua voz ficou mais baixa.</p>
+<p class="fala">— Você sabe quantas vezes pensei naquela promessa?</p>
+<p class="">Sherlock abaixou os olhos.</p>
+<p class="fala">— Muitas.</p>
+<p class="fala">— Eu não consegui cumprir uma coisa tão simples.</p>
+<p class="">Suguru se aproximou.</p>
+<p class="fala">— Então não vou permitir que outras pessoas tenham o mesmo destino.</p>
+<p class="fala">— Você não pode salvar todo mundo.</p>
+<p class="fala">— Talvez não. Mas posso impedir algumas pessoas de fazerem o que fizeram com ela.</p>
+<p class="">Sherlock percebeu que Suguru não estava mais interessado em convencê-lo.</p>
+<p class="">O amigo havia transformado sua dor em uma missão.</p>
+<p class="">E, embora Sherlock compreendesse de onde aquilo vinha, não conseguia aceitar o caminho escolhido.</p>
+<p class="">Antes de sair, Suguru deixou uma última frase:</p>
+<p class="fala">— Quando chegar a hora, espero que você não fique no meu caminho.</p>
+<p class="">Sherlock respondeu:</p>
+<p class="fala">— Quando chegar a hora, espero que você ainda seja capaz de reconhecer o caminho de volta.</p>
+<p class="">Suguru não respondeu.</p>
+<p class="">E foi embora.</p>
+<p class="">Naquela noite, Sherlock encontrou Ren esperando do lado de fora.</p>
+<p class="fala">— Era seu amigo?</p>
+<p class="fala">— Era.</p>
+<p class="fala">— O que aconteceu?</p>
+<p class="">Sherlock olhou para a rua vazia.</p>
+<p class="fala">— Algumas pessoas mudam depois de perder alguém.</p>
+<p class="">Ren ficou quieto.</p>
+<p class="fala">— Você acha que ele é uma pessoa ruim?</p>
+<p class="">O detetive demorou alguns segundos.</p>
+<p class="fala">— Acho que ele está se tornando alguém que não reconheço.</p>
+<h4>Capítulo IX — O verdadeiro significado de ensinar</h4>
+<p class="">A presença de Ren começou a modificar a rotina de Sherlock de maneiras inesperadas.</p>
+<p class="">O garoto já não era apenas alguém que aparecia ocasionalmente para treinar. Tornou-se seu acompanhante frequente, ajudava nas investigações e começava a desenvolver uma maneira própria de interpretar situações.</p>
+<p class="">Sherlock percebeu que Ren tinha facilidade para identificar padrões, mas dificuldade para compreender as consequências emocionais das próprias decisões.</p>
+<p class="">Era bastante parecido com ele em alguns aspectos.</p>
+<p class="">Certa vez, durante uma investigação, Ren identificou o responsável por um desaparecimento antes mesmo de Sherlock terminar de examinar os documentos.</p>
+<p class="fala">— Foi ele.</p>
+<p class="fala">— Por quê?</p>
+<p class="fala">— As informações não coincidem.</p>
+<p class="fala">— Explique.</p>
+<p class="">Ren apresentou sua conclusão.</p>
+<p class="">Sherlock ouviu tudo e, depois, apontou um pequeno detalhe que havia sido ignorado.</p>
+<p class="fala">— Você está certo sobre as inconsistências. Mas não sabe se foram produzidas pelo suspeito.</p>
+<p class="">Ren franziu a testa.</p>
+<p class="fala">— Então?</p>
+<p class="fala">— Então ainda não temos uma conclusão.</p>
+<p class="fala">— Mas é óbvio.</p>
+<p class="fala">— O óbvio é uma das maneiras mais eficientes de cometer erros.</p>
+<p class="">Ren ficou irritado.</p>
+<p class="">Mais tarde, quando a investigação confirmou que o suspeito realmente não era o responsável, o garoto finalmente compreendeu a lição.</p>
+<p class="">Sherlock não comemorou.</p>
+<p class="">Apenas colocou outro documento sobre a mesa.</p>
+<p class="fala">— Próximo caso.</p>
+<p class="fala">— Você não vai dizer nada?</p>
+<p class="fala">— Quer que eu diga o quê?</p>
+<p class="fala">— Que eu errei.</p>
+<p class="fala">— Você já sabe.</p>
+<p class="">Ren suspirou.</p>
+<p class="fala">— Você é insuportável.</p>
+<p class="fala">— Finalmente está aprendendo alguma coisa.</p>
+<p class="">Apesar das dificuldades, havia momentos em que a relação dos dois se aproximava de algo familiar.</p>
+<p class="">Sherlock começou a preparar refeições para Ren quando o garoto passava longas horas estudando. Não fazia isso por demonstrar carinho abertamente, mas porque havia percebido que o aprendiz frequentemente esquecia de comer.</p>
+<p class="">Também começou a comprar livros que julgava interessantes para ele.</p>
+<p class="">Ren, por sua vez, passou a organizar os documentos do escritório e a corrigir alguns hábitos de Sherlock, especialmente a tendência de trabalhar durante a madrugada.</p>
+<p class="fala">— Você precisa dormir.</p>
+<p class="fala">— Já ouvi isso antes.</p>
+<p class="fala">— Imagino. Deve ser por isso que continua ignorando.</p>
+<p class="">Sherlock olhou para o garoto.</p>
+<p class="fala">— Você está ficando muito confortável.</p>
+<p class="fala">— Aprendi com o melhor.</p>
+<p class="">O detetive soltou um suspiro.</p>
+<p class="">Porém, havia uma questão que continuava sem solução: Ren ainda era filho de Jito.</p>
+<p class="">E, mais cedo ou mais tarde, precisaria escolher o que fazer com essa relação.</p>
+<p class="">O momento chegou quando Jito apareceu novamente.</p>
+<p class="">Ren estava treinando quando ouviu a voz do pai.</p>
+<p class="fala">— Seus movimentos estão melhores.</p>
+<p class="">O garoto parou.</p>
+<p class="fala">— O que está fazendo aqui?</p>
+<p class="fala">— Vim ver como está.</p>
+<p class="fala">— Não precisa.</p>
+<p class="">Jito olhou para Sherlock, que observava a cena de longe.</p>
+<p class="fala">— Vejo que está cuidando bem dele.</p>
+<p class="fala">— Não é uma criança que precise de alguém cuidando o tempo inteiro — respondeu Sherlock.</p>
+<p class="">Jito sorriu.</p>
+<p class="fala">— Ainda assim, é meu filho.</p>
+<p class="">Ren abaixou a cabeça.</p>
+<p class="fala">— Você nunca esteve aqui.</p>
+<p class="">O sorriso de Jito desapareceu por um instante.</p>
+<p class="fala">— Ren...</p>
+<p class="fala">— Você aparece, diz o que eu deveria fazer e desaparece. Depois volta como se nada tivesse acontecido.</p>
+<p class="">Sherlock não interferiu.</p>
+<p class="">Era uma conversa que os dois precisavam ter.</p>
+<p class="">Jito olhou para o filho.</p>
+<p class="fala">— Você acredita que Sherlock pode lhe ensinar mais do que eu?</p>
+<p class="">Ren respondeu sem hesitar:</p>
+<p class="fala">— Sim.</p>
+<p class="">O silêncio que veio depois foi desconfortável.</p>
+<p class="">Jito finalmente voltou os olhos para Sherlock.</p>
+<p class="fala">— Então cuide dele.</p>
+<p class="fala">— Não preciso da sua autorização.</p>
+<p class="fala">— Eu sei.</p>
+<p class="">Jito começou a se afastar.</p>
+<p class="">Mas, antes de desaparecer, deixou uma informação que mudaria completamente o futuro dos dois:</p>
+<p class="fala">— Sherlock, você ainda não sabe por que não consegui matá-lo naquela noite.</p>
+<p class="">O detetive ficou imóvel.</p>
+<p class="fala">— Explique.</p>
+<p class="">Jito olhou para ele.</p>
+<p class="fala">— Porque existe algo relacionado aos Olhos de Morgan que ainda não compreendo. E acredito que, um dia, você vai descobrir.</p>
+<p class="">Então foi embora.</p>
+<p class="">Sherlock permaneceu observando a direção em que Jito havia desaparecido.</p>
+<p class="">Ren aproximou-se.</p>
+<p class="fala">— O que ele quis dizer?</p>
+<p class="fala">— Ainda não sei.</p>
+<p class="fala">— Você não sabe?</p>
+<p class="">Sherlock olhou para o garoto.</p>
+<p class="fala">— Está surpreso?</p>
+<p class="">Ren sorriu.</p>
+<p class="fala">— Um pouco.</p>
+<p class="">O detetive voltou para o escritório.</p>
+<p class="fala">— Aproveite. Não acontece frequentemente.</p>
+<p class="">Naquela noite, Sherlock percebeu que seu aprendiz havia começado a fazer parte de sua vida de uma maneira que jamais havia planejado.</p>
+<p class="">E, pela primeira vez, sentiu que precisava tomar cuidado para não repetir os erros que havia cometido durante o caso Cassandra.</p>
+<p class="">Não queria ensinar Ren a viver apenas para uma investigação.</p>
+<p class="">Não queria transformá-lo em alguém que confundisse força com justiça.</p>
+<p class="">E, principalmente, não queria que o garoto acabasse herdando os pecados de seu pai.</p>
+<h4>Capítulo X — O homem que não conseguia salvar ninguém</h4>
+<p class="">Dois anos haviam se passado desde a morte de Cassandra.</p>
+<p class="">Sherlock estava com 28 anos. Ren, agora com 17, continuava sendo seu aprendiz, embora a relação dos dois já tivesse ultrapassado há muito tempo a ideia de um simples treinamento.</p>
+<p class="">O garoto havia amadurecido. Tornara-se mais disciplinado, aprendera a controlar melhor sua Mana e, principalmente, começara a compreender que nem toda situação possuía uma solução simples.</p>
+<p class="">Ainda era provocador, teimoso e frequentemente questionava as decisões de Sherlock.</p>
+<p class="">Mas havia aprendido a escutar.</p>
+<p class="">Suguru, por outro lado, havia se tornado uma figura cada vez mais conhecida nos círculos clandestinos. Algumas pessoas o consideravam um justiceiro. Outras o tratavam como uma ameaça. Seu nome aparecia em investigações relacionadas a indivíduos que haviam escapado das autoridades.</p>
+<p class="">Ele não trabalhava mais como detetive.</p>
+<p class="">Agora, era alguém que investigava, julgava e executava suas próprias decisões.</p>
+<p class="">Sherlock havia tentado encontrá-lo diversas vezes, mas nunca conseguiu estabelecer uma conversa duradoura.</p>
+<p class="">Até receber uma mensagem.</p>
+<p class="">Era curta.</p>
+<p class="">Sherlock, preciso conversar com você. Encontrei algo sobre Cassandra. Algo que deveria ter descoberto há muito tempo.</p>
+<p class="">O detetive leu a mensagem duas vezes.</p>
+<p class="">Ren percebeu imediatamente.</p>
+<p class="fala">— É ele?</p>
+<p class="fala">— Sim.</p>
+<p class="fala">— Seu antigo parceiro?</p>
+<p class="fala">— Sim.</p>
+<p class="fala">— Você vai encontrá-lo?</p>
+<p class="">Sherlock colocou o aparelho sobre a mesa.</p>
+<p class="fala">— Vou.</p>
+<p class="fala">— É perigoso?</p>
+<p class="fala">— Provavelmente.</p>
+<p class="">Ren levantou-se.</p>
+<p class="fala">— Então vou junto.</p>
+<p class="fala">— Não.</p>
+<p class="fala">— Sherlock...</p>
+<p class="fala">— Você não vai participar de uma reunião entre duas pessoas que passaram os últimos dois anos tentando não se matar.</p>
+<p class="">Ren ficou olhando para ele.</p>
+<p class="fala">— Você está falando sério?</p>
+<p class="fala">— Infelizmente.</p>
+<p class="fala">— Eu consigo me defender.</p>
+<p class="fala">— Não duvido.</p>
+<p class="fala">— Então...</p>
+<p class="fala">— Ren, não é uma questão de capacidade. É uma questão de responsabilidade.</p>
+<p class="">O garoto ficou em silêncio.</p>
+<p class="">Sherlock pegou o casaco.</p>
+<p class="fala">— Termine os exercícios que deixei sobre a mesa. E não mexa nos documentos da gaveta inferior.</p>
+<p class="fala">— Por quê?</p>
+<p class="fala">— Porque estão organizados.</p>
+<p class="fala">— Você está escondendo alguma coisa.</p>
+<p class="fala">— Estou escondendo a organização. Não quero que você a destrua.</p>
+<p class="">Ren soltou uma risada.</p>
+<p class="">Sherlock saiu.</p>
+<h4>Capítulo XI — O último amigo</h4>
+<p class="">O encontro aconteceu em um local afastado, longe dos centros urbanos.</p>
+<p class="">Suguru estava esperando.</p>
+<p class="">Quando Sherlock chegou, percebeu imediatamente que havia algo diferente. Seu antigo amigo parecia cansado. Não fisicamente, mas de uma maneira mais profunda.</p>
+<p class="fala">— Você demorou.</p>
+<p class="fala">— Tive que garantir que não estava me levando para uma armadilha.</p>
+<p class="fala">— Ainda desconfiado.</p>
+<p class="fala">— Aprendi com pessoas interessantes.</p>
+<p class="">Suguru sorriu.</p>
+<p class="">Por alguns segundos, os dois permaneceram em silêncio.</p>
+<p class="">Então Suguru entregou alguns documentos.</p>
+<p class="">Eram registros relacionados à linhagem Woke.</p>
+<p class="">Sherlock começou a examiná-los.</p>
+<p class="">Havia informações que ele nunca havia visto. A linhagem de Cassandra não estava apenas associada a uma possível transformação demoníaca. Existiam registros de indivíduos que haviam conseguido controlar parcialmente aquela condição.</p>
+<p class="">O desenvolvimento não era necessariamente inevitável.</p>
+<p class="">A transformação poderia ser influenciada por fatores externos, pela natureza da Mana e pelo próprio indivíduo.</p>
+<p class="">Sherlock ergueu os olhos.</p>
+<p class="fala">— Isso significa que Cassandra poderia ter sido salva.</p>
+<p class="">Suguru permaneceu em silêncio.</p>
+<p class="fala">— Você sabia?</p>
+<p class="fala">— Descobri recentemente.</p>
+<p class="">Sherlock voltou a examinar os documentos.</p>
+<p class="fala">— Por que não me contou antes?</p>
+<p class="fala">— Porque precisava ter certeza.</p>
+<p class="">O detetive apertou os papéis.</p>
+<p class="fala">— Jito sabia?</p>
+<p class="fala">— Não sei.</p>
+<p class="fala">— Mas sabia da possibilidade?</p>
+<p class="fala">— Provavelmente.</p>
+<p class="">O silêncio tornou-se pesado.</p>
+<p class="">Sherlock começou a perceber que a morte de Cassandra talvez não tivesse sido apenas uma decisão preventiva. Existia uma possibilidade de salvamento que ninguém havia considerado seriamente.</p>
+<p class="">Ou, pior, que alguém havia escolhido ignorar.</p>
+<p class="">Suguru se afastou alguns passos.</p>
+<p class="fala">— Eu sabia que você entenderia.</p>
+<p class="">Sherlock não respondeu.</p>
+<p class="fala">— Durante muito tempo, pensei que estivesse errado. Pensei que talvez estivesse deixando a raiva controlar minhas decisões. Mas agora tenho certeza.</p>
+<p class="fala">— Certeza de quê?</p>
+<p class="fala">— De que ela poderia estar viva.</p>
+<p class="">Sherlock fechou os olhos por um instante.</p>
+<p class="fala">— Isso não muda o que aconteceu.</p>
+<p class="fala">— Muda tudo.</p>
+<p class="">Suguru aproximou-se.</p>
+<p class="fala">— Você passou dois anos tentando descobrir o que aconteceu naquela noite. Eu passei dois anos tentando garantir que ninguém mais pudesse fazer aquilo.</p>
+<p class="fala">— E quantas pessoas você condenou nesse processo?</p>
+<p class="">Suguru não respondeu.</p>
+<p class="fala">— Quantas pessoas você julgou sem permitir que fossem ouvidas?</p>
+<p class="fala">— Não importa.</p>
+<p class="fala">— Importa.</p>
+<p class="fala">— Não para mim.</p>
+<p class="">Sherlock olhou para o amigo.</p>
+<p class="fala">— Então você realmente perdeu aquilo que tinha de melhor.</p>
+<p class="">Suguru ficou imóvel.</p>
+<p class="fala">— E o que seria?</p>
+<p class="fala">— A capacidade de compreender que as pessoas são mais complicadas do que os crimes que cometem.</p>
+<p class="">Suguru desviou o olhar.</p>
+<p class="fala">— Você continua sendo o mesmo.</p>
+<p class="fala">— E você não.</p>
+<p class="fala">— Talvez seja necessário.</p>
+<p class="">Sherlock guardou os documentos.</p>
+<p class="fala">— O que pretende fazer agora?</p>
+<p class="">Suguru respondeu sem hesitar:</p>
+<p class="fala">— Encontrar todos os responsáveis.</p>
+<p class="fala">— E depois?</p>
+<p class="fala">— Depois, não haverá ninguém para impedir que façam novamente.</p>
+<p class="">Sherlock entendeu.</p>
+<p class="">Aquela não era mais uma investigação.</p>
+<p class="">Era uma declaração de guerra.</p>
+<p class="">E, embora ainda se lembrasse do amigo que havia conhecido anos antes, sabia que Suguru havia ultrapassado um limite que talvez não conseguisse mais reconhecer.</p>
+<p class="">Antes de partir, Suguru fez uma última pergunta:</p>
+<p class="fala">— Você ainda acredita que pode salvar todo mundo?</p>
+<p class="">Sherlock demorou a responder.</p>
+<p class="fala">— Não.</p>
+<p class="">Suguru pareceu surpreso.</p>
+<p class="fala">— Então finalmente compreendeu.</p>
+<p class="fala">— Não. Compreendi que não conseguir salvar alguém não me dá o direito de decidir quem deve morrer.</p>
+<p class="">Suguru permaneceu olhando para ele.</p>
+<p class="">Sherlock começou a se afastar.</p>
+<p class="fala">— Até a próxima, Suguru.</p>
+<p class="fala">— Sherlock.</p>
+<p class="">O detetive parou.</p>
+<p class="fala">— Se eu precisar enfrentar você, não vou hesitar.</p>
+<p class="">Sherlock não se virou.</p>
+<p class="fala">— Espero que não precise.</p>
+<p class="">E foi embora.</p>
+<h4>Capítulo XII — O legado de Jito</h4>
+<p class="">Quando Sherlock voltou, encontrou Ren dormindo sobre alguns livros.</p>
+<p class="">Havia passado horas tentando resolver os exercícios, e aparentemente havia perdido a batalha contra o cansaço.</p>
+<p class="">O detetive retirou os documentos da mesa e colocou uma manta sobre o garoto.</p>
+<p class="">Depois, sentou-se.</p>
+<p class="">Por alguns minutos, ficou observando o aprendiz.</p>
+<p class="">Pensou em Cassandra.</p>
+<p class="">Pensou em Suguru.</p>
+<p class="">Pensou em Jito.</p>
+<p class="">Três pessoas que, de maneiras diferentes, haviam mudado sua vida.</p>
+<p class="">Cassandra havia mostrado que uma investigação não era apenas sobre encontrar culpados. Era sobre compreender as pessoas envolvidas.</p>
+<p class="">Suguru havia mostrado o perigo de transformar uma dor legítima em uma justificativa para tudo.</p>
+<p class="">Jito havia mostrado que alguém podia acreditar sinceramente estar fazendo o necessário e, ainda assim, cometer algo imperdoável.</p>
+<p class="">E Ren...</p>
+<p class="">Ren ainda estava descobrindo quem queria ser.</p>
+<p class="">O garoto despertou alguns minutos depois.</p>
+<p class="fala">— Você voltou.</p>
+<p class="fala">— Infelizmente.</p>
+<p class="fala">— Como foi?</p>
+<p class="">Sherlock retirou o casaco.</p>
+<p class="fala">— Suguru encontrou algumas informações importantes.</p>
+<p class="fala">— Sobre Cassandra?</p>
+<p class="fala">— Sim.</p>
+<p class="">Ren ficou em silêncio.</p>
+<p class="fala">— Ela poderia ter sido salva?</p>
+<p class="">Sherlock olhou para a janela.</p>
+<p class="fala">— Talvez.</p>
+<p class="fala">— Então seu pai estava errado?</p>
+<p class="">O detetive demorou alguns segundos.</p>
+<p class="fala">— Seu pai acreditava que estava fazendo a coisa certa. Isso não significa que estivesse.</p>
+<p class="">Ren abaixou a cabeça.</p>
+<p class="fala">— Eu não quero ser como ele.</p>
+<p class="">Sherlock olhou para o aprendiz.</p>
+<p class="fala">— Então não seja.</p>
+<p class="fala">— É simples assim?</p>
+<p class="fala">— Não. Mas é uma escolha que você precisa fazer todos os dias.</p>
+<p class="">Ren ficou quieto.</p>
+<p class="">Depois, perguntou:</p>
+<p class="fala">— E você? O que quer ser?</p>
+<p class="">Sherlock pareceu considerar a pergunta.</p>
+<p class="">Durante muito tempo, havia se definido como detetive. A investigação era sua vida, sua responsabilidade e sua maneira de compreender o mundo.</p>
+<p class="">Mas, depois de tudo aquilo, já não tinha tanta certeza.</p>
+<p class="fala">— Alguém que não cometa os mesmos erros.</p>
+<p class="">Ren sorriu discretamente.</p>
+<p class="fala">— Isso parece uma resposta muito ruim.</p>
+<p class="fala">— É a que tenho.</p>
+<p class="">O garoto voltou a organizar os livros.</p>
+<p class="">Sherlock pegou um dos documentos e começou a ler.</p>
+<p class="">A vida continuaria.</p>
+<p class="">Novos casos apareceriam. Novas pessoas precisariam de ajuda. Suguru continuaria seu caminho, e Jito ainda representaria uma ameaça que Sherlock não compreendia completamente.</p>
+<p class="">Mas algo havia mudado.</p>
+<p class="">Sherlock já não estava sozinho.</p>
+<p class="">E, talvez pela primeira vez, possuía alguém que poderia continuar seu legado sem precisar repetir sua história.</p>
+<h4>Epílogo — O mar que Cassandra nunca conheceu</h4>
+<p class="">Algumas semanas depois, Sherlock recebeu uma pequena encomenda.</p>
+<p class="">Dentro havia uma fotografia antiga.</p>
+<p class="">Era uma fotografia do mar.</p>
+<p class="">No verso, havia uma frase escrita à mão:</p>
+<p class="">Promessas não deveriam morrer com as pessoas.</p>
+<p class="">Sherlock reconheceu imediatamente a letra.</p>
+<p class="">Era de Suguru.</p>
+<p class="">Ficou olhando para a fotografia durante algum tempo.</p>
+<p class="">Ren apareceu na porta.</p>
+<p class="fala">— O que é isso?</p>
+<p class="fala">— Uma lembrança.</p>
+<p class="fala">— De quem?</p>
+<p class="">Sherlock colocou a fotografia sobre a mesa.</p>
+<p class="fala">— De uma pessoa que deveria ter tido a oportunidade de conhecer esse lugar.</p>
+<p class="">Ren observou a imagem.</p>
+<p class="fala">— Podemos ir até lá?</p>
+<p class="">Sherlock olhou para ele.</p>
+<p class="fala">— Para quê?</p>
+<p class="fala">— Não sei. Talvez seja importante.</p>
+<p class="">O detetive permaneceu em silêncio.</p>
+<p class="">Depois, levantou-se, pegou o casaco e guardou a fotografia.</p>
+<p class="fala">— Termine seus exercícios.</p>
+<p class="fala">— Você acabou de dizer que íamos sair!</p>
+<p class="fala">— E vamos.</p>
+<p class="fala">— Então por que preciso terminar?</p>
+<p class="fala">— Porque não vou levar alguém que não consegue resolver uma sequência lógica básica até o mar.</p>
+<p class="">Ren reclamou, mas começou a organizar os livros.</p>
+<p class="">Algumas horas depois, os dois estavam diante da água.</p>
+<p class="">O vento soprava suavemente, e as ondas chegavam à areia em intervalos irregulares.</p>
+<p class="">Sherlock permaneceu olhando para o horizonte.</p>
+<p class="">Ren ficou ao seu lado.</p>
+<p class="fala">— Ela teria gostado daqui?</p>
+<p class="">O detetive não respondeu imediatamente.</p>
+<p class="fala">— Acho que sim.</p>
+<p class="">O garoto observou o mar.</p>
+<p class="fala">— Então valeu a pena vir.</p>
+<p class="">Sherlock colocou as mãos nos bolsos.</p>
+<p class="fala">— Talvez.</p>
+<p class="">E, pela primeira vez em muito tempo, não tentou encontrar uma resposta para tudo.</p>
+<p class="">Apenas ficou ali.</p>
+<p class="">Pensando em uma garota que queria conhecer o mar, em um amigo que havia perdido a capacidade de acreditar na justiça e em um garoto que ainda precisava descobrir o próprio caminho.</p>
+<button type="button" class="fechar" id="fechar">Fechar o conto</button>
+</div>
+</details>
+</div>
+<span class="rot">HISTÓRIA DE ORIGEM</span>
+<div id="texto">
+<article class="cap" id="cap1"><header><span>Registro 01 · Nascimento</span><h3>Um nome que não deveria existir</h3></header>
+<p class="">Sherlock Erreur nasceu prematuramente, aos oito meses de gestação. Não era algo impossível, mas certamente era uma raridade. Seu nascimento estava previsto para o mês seguinte, entretanto, por alguma razão, decidiu vir ao mundo antes do tempo. Seu nome também deveria ser diferente. Originalmente, seria Sherlock Ernestor, seguindo o sobrenome de sua família. Porém, durante o registro, algo aconteceu: seu sobrenome foi escrito como Erreur. Ninguém soube explicar exatamente o motivo. Talvez o responsável pelo documento tenha cometido um erro, talvez tenha confundido os nomes ou simplesmente sofrido algum tipo de distração. O fato é que ninguém se preocupou em corrigir. Duas casualidades extraordinárias logo no início de uma vida. Um nascimento prematuro e um nome que jamais deveria existir. Era quase cômico.</p>
+<p class="">Seus pais, Therezia Ernestor e Alexandre Ernestor, nunca demonstraram grande interesse pelo filho. O carinho que deveriam distribuir entre as duas crianças parecia ter sido inteiramente reservado para Cinderella Ernestor, sua irmã. Cinderella era adorada pelos pais, recebia atenção, presentes e demonstrações de afeto. Sherlock, por outro lado, era tratado como uma inconveniência. Não eram raras as ocasiões em que ouvia dos próprios pais que era um erro, alguém que sequer deveria ter nascido. O mais estranho não era a crueldade das palavras, mas a naturalidade com que eram pronunciadas. Não havia raiva, discussão ou qualquer justificativa. Era como se estivessem apenas constatando um fato. Cinderella, entretanto, nunca compartilhou daquela visão. Sempre foi gentil com o irmão, mesmo quando ele próprio não conseguia enxergar qualquer qualidade em si. Era otimista, corajosa e possuía uma personalidade que parecia iluminar os ambientes por onde passava. Mesmo sem demonstrar o mesmo talento intelectual de Sherlock, era admirada por todos. Ele, inclusive, acreditava que sua irmã era muito superior a si próprio. Aos seus olhos, Cinderella era tudo aquilo que ele não conseguia ser.</p>
+</article>
+<article class="cap" id="cap2"><header><span>Registro 02 · 6 anos</span><h3>O avô e o Estripador</h3></header>
+<p class="">Aos seis anos, Sherlock já demonstrava uma curiosidade incomum. Bibliotecas eram seus lugares favoritos. Passava horas lendo sobre Mana, fenômenos mágicos, ciência e, principalmente, investigações criminais. Gostava de compreender o funcionamento das coisas. Por que determinado fenômeno acontecia? Como alguém poderia produzir determinado efeito mágico? Por que um criminoso escolheria determinada vítima? Não estudava apenas por obrigação, mas porque genuinamente amava descobrir. Seu avô era a pessoa que mais incentivava esse comportamento. Era ele quem lhe dava dinheiro para comprar livros, pequenos objetos e até algumas besteiras que uma criança normalmente desejaria. Diferentemente de seus pais, seu avô nunca tratou Sherlock como um erro. Foi também a primeira pessoa que o fez acreditar que seu talento poderia significar alguma coisa. Entretanto, essa tranquilidade não duraria muito. Um assassino infame, conhecido como Jack, o Estripador, apareceu na região e, entre suas vítimas, estava justamente seu avô. A notícia destruiu Sherlock. Não compreendia como alguém poderia tirar a vida de uma pessoa tão boa. Não compreendia como um indivíduo poderia simplesmente decidir que outra pessoa não deveria mais existir. Naquele momento, os livros deixaram de ser apenas uma fonte de conhecimento e passaram a ser uma tentativa de compreender aquilo que havia destruído sua família. Cinderella permaneceu ao seu lado durante todo o período. Foi ela quem o ajudou a suportar a perda. E Sherlock jamais esqueceu disso.</p>
+</article>
+<article class="cap" id="cap3"><header><span>Registro 03 · 10 anos</span><h3>A caverna</h3></header>
+<p class="">Aos dez anos, Sherlock e Cinderella decidiram explorar uma caverna. Era uma ideia infantil, impulsionada pela curiosidade dos dois. Queriam conhecer o mundo, descobrir lugares desconhecidos e encontrar alguma coisa interessante. Naturalmente, não pensaram nas consequências. O problema começou quando encontraram um grupo de homens dentro da caverna. Eles demonstraram intenções perversas em relação a Cinderella. A situação rapidamente saiu do controle, e Sherlock percebeu que não conseguiria proteger a irmã utilizando apenas sua força física. Ele sentiu medo. Um medo que nunca havia experimentado daquela maneira. Foi então que algo aconteceu. Uma energia avermelhada surgiu em suas mãos. Sua primeira manifestação mágica. Sherlock lançou aquela energia contra os homens, mas aparentemente nada aconteceu. Eles riram, desacreditaram da criança e continuaram a ameaçá-los. Até que um deles começou a apresentar uma reação inexplicável. Sua pele parecia sofrer uma deterioração progressiva, como se alguma coisa estivesse consumindo sua integridade. O fenômeno se espalhou pelos demais. Sherlock não tentou compreender o que estava acontecendo. Pegou Cinderella e fugiu. Naquele momento, só existia uma prioridade: tirar sua irmã dali.</p>
+<p class="">Ao retornarem para casa, Sherlock inventou uma história para seus pais. Disse que algumas pessoas haviam se interessado pelas roupas de Cinderella e que, por algum motivo, os dois acabaram entregando-as. Era uma mentira absurda, mas seus pais não demonstraram interesse suficiente para questionar. Cinderella passou meses traumatizada pelo acontecimento. Sherlock, por sua vez, voltou à caverna alguns dias depois. Os homens haviam desaparecido. Não havia corpos, vestígios ou qualquer evidência do que havia acontecido. Ele imaginou que talvez tivessem conseguido escapar antes que a deterioração se tornasse fatal. Decidiu não pensar muito sobre aquilo. Até que os encontrou novamente. Dessa vez, acompanhados por guardas. Os homens acusaram Sherlock de tê-los atacado injustamente. Alegaram que estavam apenas tentando ajudar Cinderella e que a criança havia utilizado algum tipo de magia proibida contra eles. Sherlock reconheceu imediatamente o que estava acontecendo. Já havia lido sobre situações semelhantes em seus livros de investigação: uma acusação construída para transformar a vítima em culpada. O desespero tomou conta dele. Por alguns instantes, não conseguia pensar em outra coisa além de acabar com aqueles homens. Mas não teve oportunidade. Foi detido. Seus pais não demonstraram interesse em pagar sua fiança. E, assim, aos dez anos, Sherlock Erreur foi afastado de sua irmã, de seus avós e de tudo aquilo que conhecia.</p>
+</article>
+<article class="cap" id="cap4"><header><span>Registro 04 · Prisão</span><h3>Cinco anos</h3></header>
+<p class="">A prisão foi uma experiência que modificou profundamente Sherlock. Cinco anos. Esse foi o período durante o qual permaneceu encarcerado. Era um ambiente repleto de indivíduos que conhecia apenas pelos livros. Criminosos famosos, pessoas perigosas e indivíduos cuja existência parecia confirmar tudo aquilo que havia aprendido sobre a natureza humana. Mas conhecer alguém através de páginas era completamente diferente de dividir o mesmo ambiente com essa pessoa. Sherlock aprendeu rapidamente que inteligência não significava segurança. Foi nesse período que conheceu o verdadeiro significado da vulnerabilidade. Um dos detentos, um homem mais velho, inicialmente se aproximou demonstrando gentileza. Entretanto, suas intenções eram perversas, e Sherlock precisou lidar com uma situação de exploração e abuso de confiança. Aquilo agravou ainda mais sua desconfiança. Ele começou a desenvolver um ressentimento profundo contra criminosos. Não conseguia aceitar que pessoas capazes de destruir a vida de outras continuassem existindo como se nada tivesse acontecido.</p>
+<p class="">Foi durante esse período que algo particularmente estranho aconteceu. Certa noite, Sherlock ouviu uma voz. Era extremamente semelhante à sua, entretanto, havia uma diferença: a voz parecia pertencer a alguém mais velho. Ela vinha de algum lugar próximo à sua cela e, em determinado momento, deixou um objeto para ele. Um diário. Sherlock não compreendeu como aquilo havia acontecido. Também não conseguiu identificar quem havia entregado o objeto. O diário possuía anotações sobre Mana, fenômenos mágicos e algumas informações que pareciam não fazer sentido para alguém da sua idade. Havia também referências a determinados conceitos que ele ainda não conhecia. Uma frase, entretanto, chamou particularmente sua atenção: "Você não precisa aprender a enxergar aquilo que já nasceu enxergando." Sherlock não entendeu o significado. Guardou o diário e continuou sua rotina.</p>
+<p class="">Com o passar dos meses, percebeu que permanecer fraco naquele ambiente significava depender constantemente da boa vontade de outras pessoas. E ele já havia aprendido que não poderia contar com isso. Começou a frequentar a biblioteca da prisão e descobriu a existência de um campo destinado a testes mágicos e práticas esportivas. Estudou sobre os sistemas de magia utilizados naquele lugar e começou a experimentar suas próprias capacidades. Foi quando percebeu algo peculiar sobre sua visão. Sherlock conseguia identificar detalhes que outras pessoas simplesmente ignoravam. Movimentos mínimos, alterações no ambiente, pequenas inconsistências e até determinadas manifestações mágicas pareciam evidentes aos seus olhos. Entretanto, essa percepção possuía um preço: sua mente ficava constantemente sobrecarregada. Era como se recebesse informações demais, sem possuir capacidade suficiente para processá-las. Por isso, começou a andar vendado. O curioso era que, mesmo sem utilizar os olhos normalmente, continuava conseguindo identificar sua localização e perceber o ambiente ao redor. Aquilo parecia impossível. Os guardas riam de sua aparência, os outros detentos faziam piadas, mas Sherlock não se importava. Estava tentando compreender a si próprio.</p>
+<p class="">Com o tempo, aprendeu a manipular pequenas quantidades de Mana. Desenvolveu uma técnica rudimentar de projeção, capaz de produzir pequenas esferas avermelhadas de energia. Também começou a aprimorar sua percepção, mesmo que isso significasse aumentar ainda mais o desgaste mental. Seu raciocínio era simples: nunca mais seria pego desprevenido. Nunca mais permitiria que alguém machucasse uma pessoa importante enquanto ele permanecesse incapaz de reagir.</p>
+</article>
+<article class="cap" id="cap5"><header><span>Registro 05 · Prisão</span><h3>Jack</h3></header>
+<p class="">Foi então que um novo detento chegou à prisão.</p>
+<p class="">Jack, o Estripador.</p>
+<p class="">Sherlock o reconheceu imediatamente. Era o mesmo homem responsável pela morte de seu avô. O assassino também parecia se lembrar dele. Ao vê-lo, soltou uma gargalhada e começou a zombar de sua aparência, chamando-o de fraco e incompetente. Sua magia era absurdamente superior à de Sherlock. Jack possuía uma capacidade de desmantelar aquilo que desejasse, desfazendo estruturas e rompendo a integridade de seus alvos com uma facilidade assustadora. Era uma habilidade que parecia não possuir limites convencionais.</p>
+<p class="">Entretanto, havia algo estranho.</p>
+<p class="">Jack não demonstrava intenção de atacá-lo. Pelo contrário, parecia genuinamente interessado em sua existência.</p>
+<p class="fala">— Então você é o garoto daquela caverna? — perguntou Jack, com um sorriso inconvenientemente tranquilo.</p>
+<p class="">Sherlock permaneceu em silêncio.</p>
+<p class="fala">— Continua com essa cara? Pensei que cinco anos fossem suficientes para aprender alguma coisa.</p>
+<p class="fala">— Eu vou matar você.</p>
+<p class="">Jack começou a rir.</p>
+<p class="fala">— Ótimo. Pelo menos ainda tem alguma coisa interessante nessa cabeça.</p>
+<p class="">Sherlock não compreendia. Seus olhos indicavam algo contraditório. O homem que havia assassinado seu avô parecia não demonstrar qualquer intenção imediata de machucá-lo. Havia algo semelhante à curiosidade em sua expressão. Talvez até satisfação.</p>
+<p class="">Jack começou a ensiná-lo sobre Mana. Explicou que manipular energia para produzir feitiços simples era relativamente fácil, mas que isso não significava compreender a própria magia.</p>
+<p class="fala">— Você está tentando imitar os outros — dizia Jack. — Está aprendendo a utilizar ferramentas que qualquer pessoa poderia aprender a utilizar. Mas ainda não descobriu o que existe dentro de você.</p>
+<p class="fala">— E o que deveria existir?</p>
+<p class="fala">— Essa é justamente a pergunta que você deveria fazer.</p>
+<p class="">Sherlock não gostava da maneira como aquele homem falava. Tudo parecia uma charada cuidadosamente construída. Ainda assim, decidiu aprender. Durante os dois anos seguintes, Jack o disciplinou, ensinou técnicas de combate físico, ampliação mágica e controle de Mana. Sherlock descobriu que sua magia não era simplesmente a capacidade de manipular energia. Seus olhos eram especiais.</p>
+<p class="">Eram os Olhos de Morgan.</p>
+<p class="">Morgan havia sido um antigo usuário de uma linhagem mágica associada à segurança. Pouquíssimas pessoas no mundo haviam manifestado aquela capacidade. Antes de morrer, Morgan teria registrado um mecanismo mágico, semelhante a um script, destinado a preservar seus olhos para o próximo indivíduo que herdasse sua magia.</p>
+<p class="">A descoberta explicava muitas coisas. Sua percepção extraordinária, o consumo reduzido de Mana em determinadas operações e sua capacidade de identificar informações que outros indivíduos não conseguiam perceber. Entretanto, também explicava seu desgaste mental. Seus olhos processavam aproximadamente dez vezes mais informações do que uma percepção humana convencional. Sherlock não estava simplesmente enxergando melhor. Estava recebendo informações em uma quantidade que seu cérebro não conseguia administrar adequadamente.</p>
+<p class="">Jack o ajudou a controlar esse fenômeno. Ensinou-o a limitar a percepção, filtrar informações e impedir que a própria capacidade o levasse à exaustão. Sherlock também desenvolveu duas técnicas que considerava suas primeiras conquistas reais: uma barreira invisível, que passou a chamar de Firewall ou Barreira de Fogo, e uma projeção ofensiva de Mana vermelha. O Firewall era capaz de impedir que determinados ataques alcançassem seu corpo, mas possuía um custo energético absurdo. Mesmo com os Olhos de Morgan, mantê-lo ativo por muito tempo era praticamente inviável.</p>
+</article>
+<article class="cap" id="cap6"><header><span>Registro 06 · 15 anos</span><h3>A promessa</h3></header>
+<p class="">Aos quinze anos, Sherlock finalmente deixou a prisão. Antes de partir, voltou-se para Jack.</p>
+<p class="fala">— Eu não esqueci o que você fez.</p>
+<p class="fala">— Espero que não.</p>
+<p class="fala">— Eu prometi que mataria você.</p>
+<p class="">Jack sorriu.</p>
+<p class="fala">— Então não desperdice seu tempo ficando fraco.</p>
+<p class="">O assassino não demonstrou medo. Na verdade, parecia estar esperando por aquele momento havia muito tempo.</p>
+<p class="">Sherlock deixou a prisão com uma promessa e uma quantidade de perguntas muito maior do que aquela que possuía quando entrou.</p>
+<p class="">Ao retornar para casa, encontrou um cenário completamente diferente. Cinderella havia desenvolvido um controle impressionante sobre magia de fogo. Considerando que ambos os pais possuíam afinidade com aquele elemento, não era exatamente surpreendente. Entretanto, havia algo incomum na intensidade de sua magia. O fogo de Cinderella parecia possuir características que Sherlock não conseguia explicar.</p>
+<p class="">Ele não comentou nada sobre os acontecimentos da prisão. Seus pais também não perguntaram.</p>
+<p class="">Na realidade, havia algo ainda mais estranho acontecendo. O governo sabia de sua relação com Jack. Acreditavam que Sherlock havia obtido informações importantes sobre a magia do assassino e, por isso, passou a ser submetido a uma sequência de avaliações e testes. Queriam saber o que havia aprendido, o que Jack havia contado e, principalmente, o que sabia sobre seus poderes.</p>
+<p class="">Sherlock não revelou nada.</p>
+<p class="">Não porque fosse particularmente leal a Jack, mas porque sequer compreendia completamente aquilo que havia aprendido.</p>
+<p class="">Algum tempo depois, sua avó finalmente retornou a Londres. Pertencia a uma família de posses e havia passado bastante tempo distante dos Ernestor. Sherlock sentia muita saudade dela, principalmente depois da morte de seu avô. Quando se encontraram, contou tudo o que havia acontecido: a prisão, os anos afastado, as dificuldades e o comportamento de seus pais.</p>
+<p class="">Sua avó ficou indignada ao descobrir que não haviam sequer tentado pagar sua fiança.</p>
+<p class="fala">— Por que vocês não me avisaram? — perguntou aos pais de Sherlock.</p>
+<p class="">Therezia e Alexandre apresentaram uma justificativa qualquer, alegando que a carta não havia chegado.</p>
+<p class="">A avó percebeu imediatamente que estavam mentindo.</p>
+<p class="">Mas, naquele momento, preferiu não transformar o encontro em uma discussão.</p>
+<p class="">Mais tarde, enquanto conversavam, ela fez uma pergunta que Sherlock nunca havia recebido:</p>
+<p class="fala">— Depois de tudo isso, o que você pretende fazer da sua vida?</p>
+<p class="">Ele ficou em silêncio por alguns segundos.</p>
+<p class="">Antes que pudesse responder, Cinderella falou.</p>
+<p class="fala">— Eu quero descobrir tudo sobre a Mana!</p>
+<p class="">Sherlock olhou para a irmã, surpreso.</p>
+<p class="fala">— Você também?</p>
+<p class="fala">— Claro! Você acha que eu ficaria esperando você descobrir tudo sozinho?</p>
+<p class="">Pela primeira vez em muito tempo, Sherlock sentiu que ainda havia algo no mundo capaz de lhe proporcionar felicidade.</p>
+<p class="">Os dois conversaram durante horas, atualizaram suas histórias e decidiram sair para passear com a avó. Entretanto, aquele momento de tranquilidade seria interrompido por outro acontecimento.</p>
+</article>
+<article class="cap" id="cap7"><header><span>Registro 07 · Londres</span><h3>Hannibal</h3></header>
+<p class="">Um novo assassino havia aparecido.</p>
+<p class="">Seu nome era Hannibal.</p>
+<p class="">Diferentemente de Jack, Hannibal possuía uma magia relacionada à manipulação de carne humana. Sua capacidade estava diretamente associada à carne que consumia, permitindo que controlasse e modificasse tecidos orgânicos de maneira extremamente perigosa. Era um canibal, e sua magia parecia transformar seus hábitos em uma extensão de seu próprio poder.</p>
+<p class="">A avó de Sherlock tentou proteger os dois netos.</p>
+<p class="">Tentou de todas as maneiras possíveis, mas não conseguiu impedir o ataque.</p>
+<p class="">Foi durante aquele confronto que Cinderella revelou uma capacidade que Sherlock desconhecia completamente. Sua magia não era simplesmente fogo. Ela possuía uma afinidade com o Sol.</p>
+<p class="">Uma manifestação solar.</p>
+<p class="">Sua força parecia transcender a magia convencional de fogo. Cinderella empunhava uma espada solar e lutava com uma técnica de esgrima extraordinária. Seus movimentos eram elegantes, precisos e quase artísticos. Sherlock ficou impressionado. Nunca havia imaginado que sua irmã possuísse uma capacidade tão extraordinária.</p>
+<p class="">Mas a admiração durou pouco.</p>
+<p class="">Uma das manifestações de carne de Hannibal alcançou sua avó.</p>
+<p class="">Diante dos olhos dos dois irmãos, ela foi devorada.</p>
+<p class="">Sherlock não conseguiu fazer absolutamente nada.</p>
+<p class="">E então veio a pior revelação: o ataque havia sido planejado por Therezia e Alexandre. Seus próprios pais haviam organizado aquela situação para retirar a avó do caminho.</p>
+<p class="">Cinderella ficou furiosa.</p>
+<p class="">Mesmo durante a noite, quando sua magia solar deveria estar enfraquecida, reuniu toda a energia que conseguia produzir. A luz começou a concentrar-se sobre sua espada, formando algo semelhante a um pequeno sol.</p>
+<p class="">Ela atacou Hannibal.</p>
+<p class="">O impacto foi devastador. O assassino começou a queimar, mas não morreu. Conseguiu sobreviver, levando consigo parte da carne que havia consumido.</p>
+<p class="">Quando os guardas chegaram, encontraram Sherlock e Cinderella no local.</p>
+<p class="">A situação foi interpretada de maneira completamente diferente daquela que realmente havia acontecido. Sherlock foi responsabilizado pelo incidente e acabou expulso da cidade.</p>
+<p class="">Mais uma vez, perdeu tudo.</p>
+<p class="">Depois daquele acontecimento, Sherlock chegou a um estado de desespero extremo. A quantidade de pessoas que havia perdido, somada à sensação de que todos os acontecimentos estavam relacionados à sua existência, tornou-se insuportável. Ele passou a acreditar que sua presença era uma espécie de maldição.</p>
+<p class="">Foi então que, em um momento de profunda crise, decidiu que não queria mais continuar vivendo.</p>
+</article>
+<article class="cap" id="cap8"><header><span>Registro 08 · Encontro</span><h3>O jardim</h3></header>
+<p class="">Entretanto, antes que pudesse prosseguir, uma voz chamou sua atenção.</p>
+<p class="">Quando olhou ao redor, percebeu que estava em um jardim.</p>
+<p class="">Não sabia como havia chegado ali.</p>
+<p class="">Havia uma mulher de cabelos brancos diante dele. Era uma figura peculiar, aparentemente uma elfa, vestindo roupas negras que lembravam as de uma bruxa. Sua presença era estranhamente tranquila.</p>
+<p class="fala">— Você pretende desperdiçar tudo isso agora?</p>
+<p class="">Sherlock não respondeu.</p>
+<p class="fala">— Depois de tudo o que aconteceu, depois de tudo o que você descobriu... realmente pretende encerrar sua história aqui?</p>
+<p class="fala">— Quem é você?</p>
+<p class="">A mulher ignorou a pergunta.</p>
+<p class="fala">— Você nem sequer se lembra do livro que Ele lhe entregou?</p>
+<p class="">Sherlock ficou confuso.</p>
+<p class="fala">— Ele quem?</p>
+<p class="">A mulher permaneceu em silêncio por alguns instantes. Depois, simplesmente apontou para o diário.</p>
+<p class="fala">— Se deseja respostas, comece lendo aquilo adequadamente.</p>
+<p class="">Quando Sherlock voltou a olhar para o objeto, percebeu algo que nunca havia notado. Algumas páginas possuíam informações que pareciam se modificar conforme seus olhos as observavam. Havia símbolos, diagramas e descrições de fenômenos que só faziam sentido para alguém que possuísse os Olhos de Morgan.</p>
+<p class="">Era como se o diário estivesse esperando por ele.</p>
+<p class="">Sherlock tentou fazer outra pergunta, mas a mulher já não estava mais ali.</p>
+<p class="">E, quando percebeu, estava novamente sozinho.</p>
+</article>
+<article class="cap" id="cap9"><header><span>Registro 09 · Estudos</span><h3>A floresta</h3></header>
+<p class="">Durante os seis anos seguintes, Sherlock permaneceu em uma floresta, dedicando-se ao estudo da Mana, da tecnologia e das relações entre ambas. Desenvolveu novas técnicas, aperfeiçoou sua percepção e começou a compreender conceitos que anteriormente pareciam impossíveis. Não estava mais interessado apenas em reproduzir feitiços. Queria entender os princípios fundamentais por trás deles.</p>
+<p class="">Foi nesse período que começou a perceber uma característica incomum dos Olhos de Morgan: eles não pareciam apenas identificar fenômenos mágicos. Em determinadas situações, conseguiam reconhecer padrões, estruturas e relações que ainda não haviam se manifestado completamente.</p>
+<p class="">Era quase como observar uma possibilidade antes que ela se tornasse realidade.</p>
+<p class="">Sherlock não sabia explicar aquilo.</p>
+<p class="">Mas continuou estudando.</p>
+</article>
+<article class="cap" id="cap10"><header><span>Registro 10 · 22 anos</span><h3>Lovelace</h3></header>
+<p class="">Aos vinte e dois anos, recebeu notícias de sua cidade natal. Um grupo conhecido como Lovelace estava atacando a região. Entre seus alvos estava Cinderella.</p>
+<p class="">Sherlock não poderia simplesmente ignorar aquilo.</p>
+<p class="">Começou a aparecer secretamente durante os confrontos, intervindo sempre que sua irmã estava em perigo. Não revelava sua identidade, tampouco permitia que ela percebesse sua presença. Para Cinderella, havia apenas alguém desconhecido que surgia nos momentos mais críticos.</p>
+<p class="">Os integrantes do grupo possuíam identificações extremamente peculiares.</p>
+<p class="">Java. Python. JavaScript.</p>
+<p class="">Sherlock reconheceu os nomes. Já havia encontrado referências a organizações criminosas com nomenclaturas semelhantes em alguns de seus livros. Entretanto, havia algo que não fazia sentido: os nomes pareciam representar uma hierarquia, mas a relação entre posição e força era completamente contraditória.</p>
+<p class="">Quanto mais baixo o nível aparente de alguns integrantes, mais perigosos pareciam ser.</p>
+<p class="">Com os Olhos de Morgan, Sherlock conseguia identificar informações sobre os indivíduos. Não eram apenas nomes. Ele enxergava estruturas, padrões e algo semelhante a identificadores internos.</p>
+<p class="">Durante um dos confrontos, conseguiu eliminar dois ou três integrantes associados a Python. Cinderella, entretanto, estava enfrentando alguém de uma categoria superior: JavaScript.</p>
+<p class="">Sua irmã havia se tornado extremamente forte.</p>
+<p class="">Sherlock sentiu orgulho.</p>
+<p class="">Ela estava lutando muito bem. Sua magia solar havia evoluído consideravelmente, e seus movimentos com a espada eram ainda mais impressionantes do que ele lembrava.</p>
+<p class="">Por alguns instantes, esqueceu tudo aquilo que havia perdido.</p>
+<p class="">Estava simplesmente feliz por vê-la viva.</p>
+<p class="">Até que o líder daquele pequeno grupo apareceu.</p>
+<p class="">Java.</p>
+<p class="">Sua presença era diferente. Os Olhos de Morgan identificaram uma quantidade absurda de informações, mas, pela primeira vez em muito tempo, Sherlock não conseguiu compreender tudo aquilo que estava observando.</p>
+<p class="">Cinderella percebeu a chegada do irmão, mesmo sem saber exatamente quem ele era.</p>
+<p class="fala">— Não se envolva! Eu consigo resolver isso!</p>
+<p class="">Sherlock hesitou.</p>
+<p class="">Ela avançou.</p>
+<p class="">Java respondeu com um único movimento.</p>
+<p class="">Cinderella foi derrotada de maneira brutal.</p>
+<p class="">Sherlock não conseguiu reagir a tempo.</p>
+<p class="">Quando tentou alcançar sua irmã, percebeu que seu corpo já não estava mais ali. Os integrantes do grupo haviam levado consigo os restos mortais dela.</p>
+<p class="">Não havia despedida.</p>
+<p class="">Não havia explicação.</p>
+<p class="">Não havia sequer um corpo para enterrar.</p>
+<p class="">Sherlock permaneceu imóvel.</p>
+<p class="">Ele não conseguia chorar. Não conseguia gritar. Não conseguia sequer formular um pensamento coerente.</p>
+<p class="">Tudo o que havia aprendido parecia inútil.</p>
+<p class="">Toda a sua inteligência, sua percepção e sua capacidade mágica não haviam sido suficientes.</p>
+<p class="">Em determinado momento, começou a bater a cabeça contra o chão, tomado por uma angústia que já não conseguia conter.</p>
+</article>
+<article class="cap" id="cap11"><header><span>Registro 11 · Descoberta</span><h3>O Núcleo Tecnomântico</h3></header>
+<p class="">E então algo aconteceu.</p>
+<p class="">Um pensamento.</p>
+<p class="">Uma conexão.</p>
+<p class="">Uma compreensão que parecia ter estado diante de seus olhos durante toda a sua vida.</p>
+<p class="">A Mana não era simplesmente uma fonte de energia.</p>
+<p class="">Era uma corrente.</p>
+<p class="">Um fluxo contínuo que atravessava os seres vivos e se manifestava de diferentes maneiras, como uma força natural que obedecia a determinados princípios. Cada indivíduo possuía uma relação particular com esse fluxo, e sua magia era a expressão dessa relação.</p>
+<p class="">Os Olhos de Morgan permitiam que Sherlock observasse essas estruturas. Entretanto, sua capacidade inata não estava limitada à observação.</p>
+<p class="">Ele podia interferir no fluxo.</p>
+<p class="">Podia modificar sua organização, alterar sua distribuição e estabelecer novas relações entre Mana e fenômenos externos.</p>
+<p class="">Foi assim que nasceu o Núcleo Tecnomântico.</p>
+<p class="">Sherlock desenvolveu um sistema próprio, capaz de integrar Mana e tecnologia em uma única estrutura de funcionamento. Os Olhos de Morgan serviriam como interface de percepção e interpretação, enquanto o Núcleo seria responsável pela organização e execução de suas operações mágicas.</p>
+<p class="">Pela primeira vez, não estava simplesmente utilizando a Mana.</p>
+<p class="">Estava criando uma maneira diferente de operá-la.</p>
+<p class="">Mas sua descoberta foi ainda mais longe.</p>
+<p class="">Sherlock percebeu que, em determinadas circunstâncias, poderia interferir na própria causalidade da Mana: alterar a maneira como determinados fenômenos se conectavam e se manifestavam.</p>
+<p class="">Não compreendia completamente as implicações disso.</p>
+<p class="">Talvez nem devesse.</p>
+<p class="">Depois daquele dia, passou o restante de sua vida aprimorando sua magia, seu conhecimento e seu domínio sobre o Núcleo Tecnomântico. Entretanto, algo nunca mais voltou ao normal.</p>
+</article>
+<article class="cap" id="cap12"><header><span>Registro 12 · Depois</span><h3>A voz</h3></header>
+<p class="">Ele começou a ouvir a voz de Cinderella.</p>
+<p class="">Não era ocasional.</p>
+<p class="">Acontecia em lugares diferentes, em momentos inesperados. Às vezes, sentia sua presença. Outras vezes, conseguia distinguir sua silhueta entre as pessoas.</p>
+<p class="">E sempre havia a mesma pergunta.</p>
+<p class="fala">— Por que você não me salvou?</p>
+<p class="">Sherlock nunca conseguiu responder.</p>
+<p class="">Não sabia se aquilo era uma manifestação de sua própria consciência, algum efeito colateral dos Olhos de Morgan ou algo completamente diferente.</p>
+<p class="">O mais perturbador era que, em determinadas ocasiões, a voz parecia responder a pensamentos que ele ainda não havia verbalizado.</p>
+</article>
+<article class="cap" id="cap13"><header><span>Registro 13 · 27 anos</span><h3>Detetive Erreur</h3></header>
+<p class="">Atualmente, Sherlock Erreur trabalha como detetive.</p>
+<p class="">Aos vinte e sete anos, dedica sua vida à investigação do grupo Lovelace, ao paradeiro de sua irmã e à compreensão da verdadeira natureza da Mana. Seu trabalho permite que investigue fenômenos incomuns, organizações criminosas e manifestações mágicas que normalmente seriam ignoradas pelas autoridades.</p>
+<p class="">Entretanto, seu interesse vai muito além de encontrar culpados.</p>
+<p class="">Ele quer descobrir por que tantas coisas parecem estar conectadas à sua existência.</p>
+<p class="">Por que seus pais o tratavam como um erro desde o nascimento? Por que seu nome foi registrado de maneira incorreta? Quem era a pessoa que lhe entregou o diário? Por que uma mulher desconhecida conhecia aquele mesmo livro? E, principalmente, por que Jack parecia saber tanto sobre algo que Sherlock sequer havia descoberto?</p>
+<p class="">Ele não possui todas as respostas.</p>
+<p class="">Mas continua procurando.</p>
+<p class="">Às vezes, enquanto trabalha, Sherlock retira a venda dos olhos e observa o ambiente ao redor. As informações surgem, os padrões se organizam e as possibilidades começam a se revelar.</p>
+<p class="">Ele aprendeu a controlar sua percepção, mas nunca conseguiu controlar completamente aquilo que sente.</p>
+<p class="">No fundo, continua sendo aquela criança que desejava apenas compreender o mundo.</p>
+<p class="">A diferença é que agora possui conhecimento suficiente para perceber que talvez o mundo não queira ser compreendido.</p>
+<p class="">E, quando a voz de Cinderella retorna, Sherlock simplesmente fecha os olhos.</p>
+<p class="fala">— Eu sei... Eu sei que deveria ter salvado você.</p>
+<p class="">Ele respira fundo, reorganiza os pensamentos e volta ao trabalho.</p>
+<p class="fala">— Mas ainda não terminei.</p>
+</article>
+</div>
+</section>
+<style>
+.vazio{border:1px dashed var(--latao);padding:44px 20px;text-align:center;background:var(--painel)}
+.carimbo{display:inline-block;border:3px double var(--mana);color:var(--mana);padding:6px 18px;transform:rotate(-4deg);font-family:'IM Fell English SC',serif;font-size:1.4rem;margin-bottom:16px}
+</style>
+<section id="inimigos" role="tabpanel" aria-labelledby="t-inimigos" hidden>
+<h2>Hierarquia dos inimigos</h2>
+<div class="vazio"><div class="carimbo">Em investigação</div><p>As evidências desta pasta ainda serão anexadas.</p></div>
+</section>
+<section id="habilidades" role="tabpanel" aria-labelledby="t-habilidades" hidden>
+<h2>Habilidades e passivas</h2>
+<div class="vazio"><div class="carimbo">Aguardando dados</div><p>O Núcleo Tecnomântico ainda não carregou este módulo.</p></div>
+</section>
+</main>
+<script>
+// ATRIBUTOS: altere os números aqui (escala de 0 a 10)
+const atributos={STR:4,DEX:4,CON:4,INT:4,PER:4};
+document.getElementById('atributos').innerHTML=Object.entries(atributos).map(([n,v])=>
+ `<div class="atr"><span>${n}</span><span class="barra" aria-hidden="true">${Array.from({length:10},(_,i)=>`<i class="${i<v?'on':''}"></i>`).join('')}</span><b>${v}</b></div>`).join('');
+
+const abas=[...document.querySelectorAll('[data-aba]')];
+function abrir(id){
+  if(!abas.some(b=>b.dataset.aba===id)) id='ficha';
+  abas.forEach(b=>{const on=b.dataset.aba===id;b.setAttribute('aria-selected',on);document.getElementById(b.dataset.aba).hidden=!on;});
+}
+abas.forEach(b=>b.onclick=()=>{abrir(b.dataset.aba);try{history.replaceState(null,'','#'+b.dataset.aba)}catch(e){}});
+addEventListener('hashchange',()=>abrir(location.hash.slice(1)));
+abrir(location.hash.slice(1));
+
+document.getElementById('fechar').onclick=()=>{const c=document.getElementById('conto1');c.open=false;c.scrollIntoView();};
+</script>
+</body>
+</html>
